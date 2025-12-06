@@ -1,5 +1,5 @@
 import { Injectable, computed, signal, effect, inject } from '@angular/core';
-import { PlannerState, ScheduleEntry, User, Shift } from '../models/planner.model';
+import { PlannerState, ScheduleEntry, User, Shift, ScheduleCode } from '../models/planner.model';
 import { MockDataService } from '../services/mock-data.service';
 
 @Injectable({
@@ -13,7 +13,9 @@ export class PlannerStore {
     users: [],
     shifts: [],
     entries: [],
+    shiftGroupSchedules: new Map(), // Initialize empty map
     currentDate: new Date().toISOString().split('T')[0], // YYYY-MM-DD
+    dateRange: null,
     viewMode: 'month',
     loading: false,
   });
@@ -22,7 +24,9 @@ export class PlannerStore {
   users = computed(() => this.state().users);
   shifts = computed(() => this.state().shifts);
   entries = computed(() => this.state().entries);
+  shiftGroupSchedules = computed(() => this.state().shiftGroupSchedules);
   currentDate = computed(() => this.state().currentDate);
+  dateRange = computed(() => this.state().dateRange);
   loading = computed(() => this.state().loading);
 
   // Computed Selectors for Grid
@@ -47,30 +51,60 @@ export class PlannerStore {
       const users = this.mockDataService.getUsers();
       const shifts = this.mockDataService.getShifts();
       const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
 
-      // Generate entries for Current Month AND Previous Month to cover the 21st-20th overlap
+      // Generate Group Schedules first
+      const groupSchedules = this.mockDataService.generateGroupSchedules(shifts, year, month);
+
+      // Also for prev/next months
+      const prevGroupSchedules = this.mockDataService.generateGroupSchedules(
+        shifts,
+        year,
+        month - 1
+      );
+      const nextGroupSchedules = this.mockDataService.generateGroupSchedules(
+        shifts,
+        year,
+        month + 1
+      );
+
+      // Merge schedules (simplified merge: just keeping current for now or handling overlap better)
+      // Actually, Map key is shiftCode, value is Map<DateStr, Code>. We need to merge the inner maps.
+      shifts.forEach((shift) => {
+        const currentMap = groupSchedules.get(shift.code)!;
+        const prevMap = prevGroupSchedules.get(shift.code)!;
+        const nextMap = nextGroupSchedules.get(shift.code)!;
+
+        prevMap.forEach((v, k) => currentMap.set(k, v));
+        nextMap.forEach((v, k) => currentMap.set(k, v));
+      });
+
+      // Generate entries based on schedules
       const currentMonthEntries = this.mockDataService.generateRandomEntries(
         users,
-        today.getFullYear(),
-        today.getMonth()
+        year,
+        month,
+        groupSchedules
       );
       const prevMonthEntries = this.mockDataService.generateRandomEntries(
         users,
-        today.getFullYear(),
-        today.getMonth() - 1
+        year,
+        month - 1,
+        prevGroupSchedules
       );
-
-      // Also next month for good measure if user clicks next immediately
       const nextMonthEntries = this.mockDataService.generateRandomEntries(
         users,
-        today.getFullYear(),
-        today.getMonth() + 1
+        year,
+        month + 1,
+        nextGroupSchedules
       );
 
       this.state.update((s) => ({
         ...s,
         users,
         shifts,
+        shiftGroupSchedules: groupSchedules,
         entries: [...prevMonthEntries, ...currentMonthEntries, ...nextMonthEntries],
         loading: false,
       }));
@@ -78,31 +112,57 @@ export class PlannerStore {
   }
 
   setDate(date: string) {
-    this.state.update((s) => ({ ...s, currentDate: date }));
-    // In a real app, we would reload entries for the new date range here
-    // For mock, we already generated enough data or we could generate more on the fly
+    this.state.update((s) => ({ ...s, currentDate: date, dateRange: null, viewMode: 'month' }));
     this.ensureDataForDate(new Date(date));
   }
 
-  private ensureDataForDate(date: Date) {
-    // Simple check to see if we need to generate more mock data
-    // In a real app this would be a fetch call
-    const year = date.getFullYear();
-    const month = date.getMonth();
-    // Just generate for the selected month and surrounding to be safe
-    const users = this.state().users;
-    const newEntries = [
-      ...this.mockDataService.generateRandomEntries(users, year, month - 1),
-      ...this.mockDataService.generateRandomEntries(users, year, month),
-      ...this.mockDataService.generateRandomEntries(users, year, month + 1),
-    ];
-
-    // Merge with existing (naive merge)
+  setDateRange(start: string, end: string) {
     this.state.update((s) => ({
       ...s,
-      entries: [...s.entries, ...newEntries], // Duplicates might exist but Map handles latest by ID/Date usually.
-      // Actually duplicate objects are fine for mock, map uses ID_Date key.
+      dateRange: { start, end },
+      viewMode: 'custom',
     }));
+    this.ensureDataForRange(new Date(start), new Date(end));
+  }
+
+  private ensureDataForRange(start: Date, end: Date) {
+    const current = new Date(start);
+    // Simple loop to cover months
+    while (current <= end) {
+      this.ensureDataForDate(new Date(current));
+      current.setMonth(current.getMonth() + 1);
+    }
+  }
+
+  private ensureDataForDate(date: Date) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const users = this.state().users;
+    const shifts = this.state().shifts;
+
+    // Generate schedules
+    const schedules = this.mockDataService.generateGroupSchedules(shifts, year, month);
+    // Generate entries
+    const newEntries = this.mockDataService.generateRandomEntries(users, year, month, schedules);
+
+    // Merge State
+    this.state.update((s) => {
+      // Merge Schedules
+      const currentSchedules = s.shiftGroupSchedules;
+      schedules.forEach((datesMap, shiftCode) => {
+        if (!currentSchedules.has(shiftCode)) {
+          currentSchedules.set(shiftCode, new Map());
+        }
+        const currentDatesMap = currentSchedules.get(shiftCode)!;
+        datesMap.forEach((code, dateStr) => currentDatesMap.set(dateStr, code));
+      });
+
+      return {
+        ...s,
+        shiftGroupSchedules: new Map(currentSchedules), // Trigger change detection
+        entries: [...s.entries, ...newEntries],
+      };
+    });
   }
 
   updateEntry(entry: ScheduleEntry) {

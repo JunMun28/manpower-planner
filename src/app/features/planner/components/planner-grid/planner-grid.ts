@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { BsModalService } from 'ngx-bootstrap/modal';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { PlannerStore } from '../../../../core/store/planner.store';
 import { CellEditorModal } from '../cell-editor-modal/cell-editor-modal';
 import { User, ScheduleEntry } from '../../../../core/models/planner.model';
@@ -30,7 +31,7 @@ interface WeekHeader {
 @Component({
   selector: 'app-planner-grid',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgSelectModule],
+  imports: [CommonModule, FormsModule, NgSelectModule, BsDatepickerModule],
   templateUrl: './planner-grid.html',
   styleUrl: './planner-grid.scss',
 })
@@ -39,7 +40,32 @@ export class PlannerGrid {
   modalService = inject(BsModalService);
 
   // Filter State
-  selectedShifts = signal<string[]>([]); // Changed to array
+  selectedShifts = signal<string[]>([]);
+
+  // Date Picker State
+  dateRangeValue = signal<Date[]>([]);
+
+  constructor() {
+    // Initialize date picker with current store date range if any, or default month
+    const range = this.store.dateRange();
+    if (range) {
+      this.dateRangeValue.set([new Date(range.start), new Date(range.end)]);
+    } else {
+      const currentDate = new Date(this.store.currentDate());
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      // Default: 21st prev month to 20th current month
+      this.dateRangeValue.set([new Date(year, month - 1, 21), new Date(year, month, 20)]);
+    }
+  }
+
+  onDateRangeChange(dates: (Date | undefined)[] | undefined) {
+    if (dates && dates.length === 2 && dates[0] && dates[1]) {
+      const start = dates[0].toISOString().split('T')[0];
+      const end = dates[1].toISOString().split('T')[0];
+      this.store.setDateRange(start, end);
+    }
+  }
 
   // Shift Options
   shiftOptions = computed(() => {
@@ -51,14 +77,21 @@ export class PlannerGrid {
   });
 
   // Date Range Configuration
-  // Custom Date Range: 21st of Previous Month to 20th of Current Month
   dateColumns = computed(() => {
-    const currentDate = new Date(this.store.currentDate());
-    const year = currentDate.getFullYear();
-    const month = currentDate.getMonth();
+    let start: Date, end: Date;
 
-    const start = new Date(year, month - 1, 21);
-    const end = new Date(year, month, 20);
+    const customRange = this.store.dateRange();
+    if (customRange) {
+      start = new Date(customRange.start);
+      end = new Date(customRange.end);
+    } else {
+      // Fallback to default month logic
+      const currentDate = new Date(this.store.currentDate());
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+      start = new Date(year, month - 1, 21);
+      end = new Date(year, month, 20);
+    }
 
     const cols: DateColumn[] = [];
     const iter = new Date(start);
@@ -176,20 +209,30 @@ export class PlannerGrid {
     if (!entry) return '';
     switch (entry.type) {
       case 'AL':
-        return 'bg-danger-subtle text-danger';
+        return 'bg-secondary-subtle text-secondary'; // Grey for AL
       case 'MC':
-        return 'bg-warning-subtle text-warning-emphasis';
+        return 'bg-pink text-pink-emphasis'; // Pink for MC
       case 'OT':
-        return 'bg-success-subtle text-success';
-      case 'OFF':
-        return 'bg-secondary-subtle text-secondary';
+        if (entry.shiftType === 'NIGHT') {
+          return 'bg-blue-dark text-white'; // Darker blue for Night OT
+        }
+        return 'bg-warning-dark text-dark'; // Darker yellow for Day OT
       case 'COMP':
         return 'bg-info-subtle text-info';
       case 'PRESENT':
-        return 'present-icon'; // Handled via icon in template
+        // PRESENT cells are now transparent/empty by default to show underlying status color
+        return '';
       default:
         return 'bg-light text-dark';
     }
+  }
+
+  // Get background color for the cell based on the schedule
+  // This will apply to the TD element
+  getCellClass(user: User, dateStr: string): string {
+    // Determine the user's shift schedule for this date
+    // We can use the group schedule logic since it applies to the user's shift code
+    return this.getGroupScheduleClass(user.shiftCode, dateStr);
   }
 
   onCellClick(user: User, dateStr: string, entry?: ScheduleEntry) {
@@ -201,7 +244,54 @@ export class PlannerGrid {
     this.modalService.show(CellEditorModal, { initialState, class: 'modal-dialog-centered' });
   }
 
-  getOtMultiplier(isWeekend: boolean): string {
-    return isWeekend ? '2.0x' : '1.5x';
+  getGroupSchedule(shiftCode: string, dateStr: string): string {
+    const schedules = this.store.shiftGroupSchedules();
+    const shiftSchedule = schedules.get(shiftCode);
+    const code = shiftSchedule?.get(dateStr);
+
+    if (!code) return '';
+
+    // Logic:
+    // CD/CN: No multiplier shown (Working days)
+    // OD/ON: 1.5X (Off Day)
+    // RD/RN: 2X (Rest Day) - No decimal
+
+    let mult = '';
+    if (code === 'OD' || code === 'ON') {
+      mult = '1.5X';
+    } else if (code === 'RD' || code === 'RN') {
+      mult = '2X';
+    }
+
+    if (mult) {
+      return `<div class="d-flex flex-column align-items-center h-100" style="line-height: 1.1;">
+        <span class="mt-1">${code}</span>
+        <span class="text-secondary small" style="font-size: 0.7em; display: block;">${mult}</span>
+      </div>`;
+    }
+
+    return `<div class="d-flex flex-column align-items-center h-100" style="line-height: 1.1;">
+      <span class="mt-1">${code}</span>
+    </div>`;
+  }
+
+  getGroupScheduleClass(shiftCode: string, dateStr: string): string {
+    const schedules = this.store.shiftGroupSchedules();
+    const code = schedules.get(shiftCode)?.get(dateStr);
+
+    switch (code) {
+      case 'CD':
+        return 'bg-warning-light text-warning-emphasis'; // Working Day
+      case 'CN':
+        return 'bg-blue-light text-blue-emphasis'; // Working Night
+      case 'OD':
+      case 'ON':
+        return 'bg-light text-secondary'; // Off
+      case 'RD':
+      case 'RN':
+        return 'bg-secondary-subtle text-dark'; // Rest (Darker Grey)
+      default:
+        return '';
+    }
   }
 }

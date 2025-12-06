@@ -17,7 +17,7 @@
   min-width: max-content; /* Ensure it expands if content is too wide */
   
   th, td {
-    vertical-align: middle;
+    vertical-align: top; /* Align all content to top */
     border-right-width: 0; // Avoid double borders if possible, standard BS table borders are fine
   }
 

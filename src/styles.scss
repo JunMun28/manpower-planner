@@ -16,3 +16,31 @@ html, body {
   height: 100%;
   margin: 0;
 }
+
+/* New Cell Colors */
+.bg-pink {
+  background-color: #f8d7da !important; /* Bootstrap danger-subtle is pinkish, but let's be explicit */
+  --bs-bg-opacity: 1;
+}
+.text-pink-emphasis {
+  color: #842029 !important;
+}
+
+.bg-warning-light {
+  background-color: #fff3cd !important; /* Light Yellow */
+}
+
+.bg-blue-light {
+  background-color: #cfe2ff !important; /* Light Blue */
+}
+.text-blue-emphasis {
+  color: #084298 !important;
+}
+
+.bg-warning-dark {
+  background-color: #ffc107 !important; /* Darker Yellow (Bootstrap warning) */
+}
+
+.bg-blue-dark {
+  background-color: #0d6efd !important; /* Darker Blue (Bootstrap primary) */
+}

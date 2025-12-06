@@ -1,4 +1,19 @@
-<div class="d-flex justify-content-end mb-3 p-2">
+<div class="d-flex justify-content-between mb-3 p-2 bg-light border rounded">
+  <div class="w-25">
+    <input
+      type="text"
+      placeholder="Select Date Range"
+      class="form-control"
+      bsDaterangepicker
+      [bsConfig]="{
+        adaptivePosition: true,
+        keepDatepickerOpened: false,
+        displayOneMonthRange: false
+      }"
+      [ngModel]="dateRangeValue()"
+      (bsValueChange)="onDateRangeChange($event)"
+    />
+  </div>
   <div class="w-50">
     <ng-select
       [items]="shiftOptions()"
@@ -69,11 +84,10 @@
           </td>
           <td
             *ngFor="let col of dateColumns()"
-            class="text-center small text-muted"
+            class="text-center small fw-medium"
             [class.weekend-cell]="col.isWeekend"
-          >
-            {{ getOtMultiplier(col.isWeekend) }}
-          </td>
+            [innerHTML]="getGroupSchedule(group.shiftCode, col.dateStr)"
+          ></td>
         </tr>
 
         <!-- User Rows -->
@@ -97,16 +111,17 @@
             *ngFor="let col of dateColumns()"
             class="text-center clickable-cell"
             [class.weekend-cell]="col.isWeekend"
+            [ngClass]="getCellClass(user, col.dateStr)"
             (click)="onCellClick(user, col.dateStr, getEntry(user.id, col.dateStr))"
           >
             <ng-container *ngIf="getEntry(user.id, col.dateStr) as entry">
               <div *ngIf="entry.type === 'PRESENT'; else badgeTemp" class="cell-content">
-                <i class="bi bi-check-lg text-success"></i>
+                <!-- Removed tick icon -->
               </div>
               <ng-template #badgeTemp>
                 <div class="cell-content badge {{ getEntryClass(entry) }}">
-                  {{ entry.type }}
-                  <span *ngIf="entry.value && entry.value < 1" class="ms-1" style="font-size: 0.8em"
+                  {{ entry.type
+                  }}<span *ngIf="entry.value && entry.value < 1" style="font-size: 0.8em"
                     >({{ entry.value }})</span
                   >
                 </div>
