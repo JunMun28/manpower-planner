@@ -1,0 +1,40 @@
+<div class="modal-header">
+  <h4 class="modal-title pull-left">Manage Schedule</h4>
+  <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+<div class="modal-body">
+  <div class="d-flex align-items-center mb-3">
+    <img [src]="user.avatarUrl" alt="Avatar" class="rounded-circle me-3" width="40" height="40">
+    <div>
+      <h5 class="mb-0">{{ user.name }}</h5>
+      <small class="text-muted">{{ date | date:'fullDate' }}</small>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <ng-select [items]="leaveTypes"
+               bindLabel="label"
+               bindValue="value"
+               [(ngModel)]="selectedType"
+               [clearable]="false">
+    </ng-select>
+  </div>
+
+  <div class="mb-3" *ngIf="selectedType === 'PRESENT' || selectedType === 'OT'">
+    <label class="form-label">Job Assignment</label>
+    <input type="text" class="form-control" [(ngModel)]="jobAssignment" placeholder="e.g. Station A, Front Desk">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Comments</label>
+    <textarea class="form-control" rows="3" [(ngModel)]="comment" placeholder="Add notes..."></textarea>
+  </div>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-outline-danger me-auto" *ngIf="entry" (click)="delete()">Clear Entry</button>
+  <button type="button" class="btn btn-secondary" (click)="bsModalRef.hide()">Cancel</button>
+  <button type="button" class="btn btn-primary" (click)="save()">Save Changes</button>
+</div>

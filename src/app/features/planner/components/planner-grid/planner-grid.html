@@ -1,0 +1,120 @@
+<div class="d-flex justify-content-end mb-3 p-2">
+  <div class="w-50">
+    <ng-select
+      [items]="shiftOptions()"
+      bindLabel="label"
+      bindValue="value"
+      [multiple]="true"
+      [closeOnSelect]="false"
+      [ngModel]="selectedShifts()"
+      (ngModelChange)="selectedShifts.set($event)"
+      placeholder="Filter by Shift Code"
+      [clearable]="true"
+    >
+    </ng-select>
+  </div>
+</div>
+<div class="table-responsive planner-table-container">
+  <table class="table table-bordered table-hover mb-0">
+    <thead>
+      <!-- L1: Month Headers -->
+      <tr>
+        <th class="sticky-col-header z-index-3" rowspan="4" style="min-width: 250px">Employee</th>
+        <th
+          *ngFor="let month of monthHeaders()"
+          [attr.colspan]="month.colspan"
+          class="text-center bg-light"
+        >
+          {{ month.label }}
+        </th>
+      </tr>
+      <!-- L2: Week Headers -->
+      <tr>
+        <th
+          *ngFor="let week of weekHeaders()"
+          [attr.colspan]="week.colspan"
+          class="text-center bg-white small text-muted"
+        >
+          {{ week.label }}
+        </th>
+      </tr>
+      <!-- L3: Day Names -->
+      <tr>
+        <th
+          *ngFor="let col of dateColumns()"
+          class="text-center small"
+          [class.weekend-header]="col.isWeekend"
+          style="min-width: 40px"
+        >
+          {{ col.dayName }}
+        </th>
+      </tr>
+      <!-- L4: Dates -->
+      <tr>
+        <th
+          *ngFor="let col of dateColumns()"
+          class="text-center"
+          [class.weekend-header]="col.isWeekend"
+        >
+          {{ col.dayNumber }}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <ng-container *ngFor="let group of groupedUsers()">
+        <!-- Group Row -->
+        <tr class="table-secondary group-row">
+          <td class="sticky-col fw-bold">
+            <i class="bi bi-people-fill me-2"></i> Shift: {{ group.shiftCode }}
+          </td>
+          <td
+            *ngFor="let col of dateColumns()"
+            class="text-center small text-muted"
+            [class.weekend-cell]="col.isWeekend"
+          >
+            {{ getOtMultiplier(col.isWeekend) }}
+          </td>
+        </tr>
+
+        <!-- User Rows -->
+        <tr *ngFor="let user of group.users">
+          <td class="sticky-col bg-white">
+            <div class="d-flex align-items-center gap-2">
+              <img
+                [src]="user.avatarUrl"
+                class="rounded-circle"
+                width="32"
+                height="32"
+                alt="Avatar"
+              />
+              <div class="d-flex flex-column lh-1">
+                <span class="fw-medium">{{ user.name }}</span>
+                <span class="small text-muted">{{ user.jobTitle }}</span>
+              </div>
+            </div>
+          </td>
+          <td
+            *ngFor="let col of dateColumns()"
+            class="text-center clickable-cell"
+            [class.weekend-cell]="col.isWeekend"
+            (click)="onCellClick(user, col.dateStr, getEntry(user.id, col.dateStr))"
+          >
+            <ng-container *ngIf="getEntry(user.id, col.dateStr) as entry">
+              <div *ngIf="entry.type === 'PRESENT'; else badgeTemp" class="cell-content">
+                <i class="bi bi-check-lg text-success"></i>
+              </div>
+              <ng-template #badgeTemp>
+                <div class="cell-content badge {{ getEntryClass(entry) }}">
+                  {{ entry.type }}
+                  <span *ngIf="entry.value && entry.value < 1" class="ms-1" style="font-size: 0.8em"
+                    >({{ entry.value }})</span
+                  >
+                </div>
+              </ng-template>
+            </ng-container>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </table>
+</div>

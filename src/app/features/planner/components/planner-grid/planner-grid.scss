@@ -1,0 +1,124 @@
+.planner-table-container {
+  /* Auto adjust height - remove fixed heights */
+  overflow: auto;
+  position: relative;
+  border: 1px solid #dee2e6;
+  background-color: #fff;
+  /* Optional: Set a max-height if you still want scrolling within the page, 
+     but user asked for "auto adjust to table height" which usually means full expansion 
+     or filling parent. If parent has height, 100% works. */
+  height: 100%; 
+}
+
+.table {
+  border-collapse: separate; /* Required for sticky to work with borders */
+  border-spacing: 0;
+  width: 100%; /* Auto fill window width */
+  min-width: max-content; /* Ensure it expands if content is too wide */
+  
+  th, td {
+    vertical-align: middle;
+    border-right-width: 0; // Avoid double borders if possible, standard BS table borders are fine
+  }
+
+  /* Enforce cell height consistency */
+  tbody tr {
+    height: 50px; /* Or whatever height feels right */
+  }
+}
+
+/* Sticky Column (Employee) */
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: #fff; /* Ensure opacity */
+  border-right: 1px solid #dee2e6 !important;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.sticky-col-header {
+  position: sticky;
+  left: 0;
+  z-index: 4 !important; /* Higher than other headers */
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6 !important;
+}
+
+/* Sticky Headers (Top) */
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #f8f9fa; /* Match BS light bg */
+}
+
+/* Adjust top offsets for stacked headers */
+/* 
+   We have 4 header rows. 
+   We need to calculate top offset for each if we want them ALL to stick.
+   Row height approx 30-40px.
+*/
+thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 30px; }
+thead tr:nth-child(2) th { top: 30px; height: 30px; z-index: 1;}
+thead tr:nth-child(3) th { top: 60px; height: 30px; z-index: 1;}
+thead tr:nth-child(4) th { top: 90px; height: 30px; z-index: 1;}
+
+/* Fix the sticky-col-header to span full height */
+.sticky-col-header {
+  top: 0;
+  height: 120px; /* Sum of 4 rows */
+}
+
+/* Styling */
+.weekend-header {
+  background-color: #fcfcfc;
+  color: #dc3545;
+}
+
+.weekend-cell {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.clickable-cell {
+  cursor: pointer;
+  padding: 0 !important; /* Remove padding to allow fill */
+  height: 1px; /* Hack to make child height 100% work */
+  
+  &:hover {
+    background-color: rgba(0,0,0,0.05);
+  }
+}
+
+.cell-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px; /* Match row height minus borders roughly */
+  
+  &.badge {
+    border-radius: 0; /* Optional: if "fill up" means rectangular. User said "keep border radius" */
+    /* If they want to keep border radius but fill cell, maybe they mean big badge? */
+    /* "fill up the full cell width and height" + "keep border radius" implies 
+       the cell IS the badge, but with rounded corners inside the square cell? 
+       Or maybe just a big rounded rectangle filling the cell. */
+    border-radius: 4px; 
+    margin: 1px; /* Tiny gap to show grid lines? Or 0? */
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+  }
+}
+
+.group-row td {
+  background-color: #e9ecef; /* BS secondary-subtle-ish */
+  position: sticky; /* Keep group headers sticky on scroll? Optional */
+  /* If we want the group row sticky label: */
+}
+
+/* Ensure sticky group label stays on left */
+.group-row .sticky-col {
+  background-color: #e9ecef;
+  z-index: 2;
+}

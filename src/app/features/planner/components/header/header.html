@@ -1,0 +1,37 @@
+<nav class="navbar navbar-light bg-white border-bottom px-4">
+  <div class="d-flex align-items-center">
+    <a class="navbar-brand fw-bold me-4" href="#">Manpower Planner</a>
+    
+    <div class="d-flex align-items-center bg-light rounded p-1">
+      <button class="btn btn-sm btn-link text-dark text-decoration-none" (click)="prevMonth()">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+      
+      <div class="position-relative mx-2" style="width: 150px;">
+        <input type="text"
+               class="form-control form-control-sm text-center border-0 bg-transparent fw-bold"
+               #dp="bsDatepicker"
+               bsDatepicker
+               [bsValue]="bsValue"
+               [bsConfig]="{ dateInputFormat: 'MMMM YYYY', minMode: 'month' }"
+               (bsValueChange)="onDateChange($event)">
+      </div>
+
+      <button class="btn btn-sm btn-link text-dark text-decoration-none" (click)="nextMonth()">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </div>
+    
+    <span class="badge bg-warning text-dark ms-3">Draft Mode</span>
+  </div>
+
+  <div class="d-flex align-items-center">
+     <div class="d-flex align-items-center me-3">
+         <span class="me-2 small text-muted">Legend:</span>
+         <span class="badge bg-danger-subtle text-danger me-1">AL</span>
+         <span class="badge bg-success-subtle text-success me-1">OT</span>
+         <span class="badge bg-warning-subtle text-warning-emphasis me-1">MC</span>
+     </div>
+     <button class="btn btn-primary btn-sm">Publish Plan</button>
+  </div>
+</nav>
