@@ -60,13 +60,12 @@ thead th {
 */
 thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 30px; }
 thead tr:nth-child(2) th { top: 30px; height: 30px; z-index: 1;}
-thead tr:nth-child(3) th { top: 60px; height: 30px; z-index: 1;}
-thead tr:nth-child(4) th { top: 90px; height: 30px; z-index: 1;}
+thead tr:nth-child(3) th { top: 60px; height: 45px; z-index: 1;}
 
 /* Fix the sticky-col-header to span full height */
 .sticky-col-header {
   top: 0;
-  height: 120px; /* Sum of 4 rows */
+  height: 105px; /* Sum of 3 rows (30+30+45) */
 }
 
 /* Styling */

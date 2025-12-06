@@ -7,7 +7,7 @@
       adaptivePosition: true,
       keepDatepickerOpened: false,
       displayOneMonthRange: false,
-      containerClass: 'theme-default'
+      containerClass: 'theme-dark-blue'
     }"
     [ngModel]="dateRangeValue()"
     (bsValueChange)="onDateRangeChange($event)"
@@ -20,13 +20,22 @@
   </button>
 
   <!-- Shift Code Dropdown -->
-  <div class="btn-group" dropdown [autoClose]="true">
+  <div class="dropdown" dropdown [autoClose]="true">
     <button
       dropdownToggle
       type="button"
-      class="btn btn-outline-secondary bg-white text-dark d-flex align-items-center gap-2"
+      class="btn d-flex align-items-center gap-2"
+      [class.btn-outline-secondary]="selectedShifts().length === 0"
+      [class.bg-white]="selectedShifts().length === 0"
+      [class.text-dark]="selectedShifts().length === 0"
+      [class.btn-secondary]="selectedShifts().length > 0"
+      [class.text-white]="selectedShifts().length > 0"
     >
-      Shift Code <i class="bi bi-chevron-down small"></i>
+      Shift Code
+      <span *ngIf="selectedShifts().length > 0" class="badge bg-white text-dark ms-1 rounded-pill">
+        {{ selectedShifts().length }}
+      </span>
+      <i class="bi bi-chevron-down small ms-1"></i>
     </button>
     <ul *dropdownMenu class="dropdown-menu" role="menu">
       <li role="menuitem" *ngFor="let option of shiftOptions()">
@@ -51,7 +60,7 @@
     <thead>
       <!-- L1: Month Headers -->
       <tr>
-        <th class="sticky-col-header z-index-3" rowspan="4" style="min-width: 250px">Employee</th>
+        <th class="sticky-col-header z-index-3" rowspan="3" style="min-width: 250px">Employee</th>
         <th
           *ngFor="let month of monthHeaders()"
           [attr.colspan]="month.colspan"
@@ -70,25 +79,18 @@
           {{ week.label }}
         </th>
       </tr>
-      <!-- L3: Day Names -->
-      <tr>
-        <th
-          *ngFor="let col of dateColumns()"
-          class="text-center small"
-          [class.weekend-header]="col.isWeekend"
-          style="min-width: 40px"
-        >
-          {{ col.dayName }}
-        </th>
-      </tr>
-      <!-- L4: Dates -->
+      <!-- L3: Day Names & Dates -->
       <tr>
         <th
           *ngFor="let col of dateColumns()"
           class="text-center"
           [class.weekend-header]="col.isWeekend"
+          style="min-width: 40px"
         >
-          {{ col.dayNumber }}
+          <div class="d-flex flex-column align-items-center justify-content-center">
+            <span class="small text-muted">{{ col.dayName }}</span>
+            <span class="fw-medium">{{ col.dayNumber }}</span>
+          </div>
         </th>
       </tr>
     </thead>
