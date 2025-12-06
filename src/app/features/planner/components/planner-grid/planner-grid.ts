@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -7,7 +7,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { PlannerStore } from '../../../../core/store/planner.store';
 import { CellEditorModal } from '../cell-editor-modal/cell-editor-modal';
-import { User, ScheduleEntry } from '../../../../core/models/planner.model';
+import type { User, ScheduleEntry } from '../../../../core/models/planner.model';
 
 interface DateColumn {
   date: Date;
@@ -47,24 +47,47 @@ export class PlannerGrid {
   dateRangeValue = signal<Date[]>([]);
 
   constructor() {
-    // Initialize date picker with current store date range if any, or default month
-    const range = this.store.dateRange();
-    if (range) {
-      this.dateRangeValue.set([new Date(range.start), new Date(range.end)]);
-    } else {
-      const currentDate = new Date(this.store.currentDate());
-      const year = currentDate.getFullYear();
-      const month = currentDate.getMonth();
-      // Default: 21st prev month to 20th current month
-      this.dateRangeValue.set([new Date(year, month - 1, 21), new Date(year, month, 20)]);
-    }
+    // Reactively update date picker value when store state changes
+    effect(
+      () => {
+        const range = this.store.dateRange();
+        const currentDateStr = this.store.currentDate();
+
+        if (range) {
+          // Parse strings explicitly to avoid timezone issues
+          const [sy, sm, sd] = range.start.split('-').map(Number);
+          const [ey, em, ed] = range.end.split('-').map(Number);
+          this.dateRangeValue.set([new Date(sy, sm - 1, sd), new Date(ey, em - 1, ed)]);
+        } else {
+          // Parse current date explicitly
+          const [y, m, d] = currentDateStr.split('-').map(Number);
+          const currentDate = new Date(y, m - 1, d);
+          const year = currentDate.getFullYear();
+          const month = currentDate.getMonth();
+          // Default: 21st prev month to 20th current month
+          this.dateRangeValue.set([new Date(year, month - 1, 21), new Date(year, month, 20)]);
+        }
+      },
+      { allowSignalWrites: true }
+    );
   }
 
   onDateRangeChange(dates: (Date | undefined)[] | undefined) {
     if (dates && dates.length === 2 && dates[0] && dates[1]) {
-      const start = dates[0].toISOString().split('T')[0];
-      const end = dates[1].toISOString().split('T')[0];
-      this.store.setDateRange(start, end);
+      // Convert selected local dates to YYYY-MM-DD strings
+      const getLocalISO = (d: Date) => {
+        const offset = d.getTimezoneOffset() * 60000;
+        return new Date(d.getTime() - offset).toISOString().split('T')[0];
+      };
+
+      const start = getLocalISO(dates[0]);
+      const end = getLocalISO(dates[1]);
+
+      // Only update if changed
+      const currentRange = this.store.dateRange();
+      if (!currentRange || currentRange.start !== start || currentRange.end !== end) {
+        this.store.setDateRange(start, end);
+      }
     }
   }
 
@@ -221,7 +244,7 @@ export class PlannerGrid {
     if (!entry) return '';
     switch (entry.type) {
       case 'AL':
-        return 'bg-secondary-subtle text-secondary'; // Grey for AL
+        return 'bg-success-subtle text-success-emphasis'; // Green for AL
       case 'MC':
         return 'bg-pink text-pink-emphasis'; // Pink for MC
       case 'OT':

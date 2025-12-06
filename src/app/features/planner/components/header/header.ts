@@ -24,20 +24,29 @@ export class HeaderComponent {
 
   onDateChange(value: Date) {
     if (value) {
-      const dateStr = value.toISOString().split('T')[0];
+      // Adjust for timezone to get correct YYYY-MM-DD
+      const offset = value.getTimezoneOffset() * 60000;
+      const localDate = new Date(value.getTime() - offset);
+      const dateStr = localDate.toISOString().split('T')[0];
       this.store.setDate(dateStr);
     }
   }
 
   prevMonth() {
-    const current = new Date(this.store.currentDate());
+    const currentDateStr = this.store.currentDate();
+    const [y, m, d] = currentDateStr.split('-').map(Number);
+    const current = new Date(y, m - 1, d); // Local date
+    
     current.setMonth(current.getMonth() - 1);
     this.bsValue = current;
     this.onDateChange(current);
   }
 
   nextMonth() {
-    const current = new Date(this.store.currentDate());
+    const currentDateStr = this.store.currentDate();
+    const [y, m, d] = currentDateStr.split('-').map(Number);
+    const current = new Date(y, m - 1, d); // Local date
+    
     current.setMonth(current.getMonth() + 1);
     this.bsValue = current;
     this.onDateChange(current);

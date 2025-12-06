@@ -1,5 +1,5 @@
-import { Injectable, computed, signal, effect, inject } from '@angular/core';
-import { PlannerState, ScheduleEntry, User, Shift, ScheduleCode } from '../models/planner.model';
+import { Injectable, computed, signal, inject } from '@angular/core';
+import type { PlannerState, ScheduleEntry } from '../models/planner.model';
 import { MockDataService } from '../services/mock-data.service';
 
 @Injectable({
@@ -72,12 +72,14 @@ export class PlannerStore {
       // Merge schedules (simplified merge: just keeping current for now or handling overlap better)
       // Actually, Map key is shiftCode, value is Map<DateStr, Code>. We need to merge the inner maps.
       shifts.forEach((shift) => {
-        const currentMap = groupSchedules.get(shift.code)!;
-        const prevMap = prevGroupSchedules.get(shift.code)!;
-        const nextMap = nextGroupSchedules.get(shift.code)!;
+        const currentMap = groupSchedules.get(shift.code);
+        const prevMap = prevGroupSchedules.get(shift.code);
+        const nextMap = nextGroupSchedules.get(shift.code);
 
-        prevMap.forEach((v, k) => currentMap.set(k, v));
-        nextMap.forEach((v, k) => currentMap.set(k, v));
+        if (currentMap && prevMap && nextMap) {
+          prevMap.forEach((v, k) => currentMap.set(k, v));
+          nextMap.forEach((v, k) => currentMap.set(k, v));
+        }
       });
 
       // Generate entries based on schedules
@@ -112,8 +114,12 @@ export class PlannerStore {
   }
 
   setDate(date: string) {
+    // Parse manually to ensure local year/month is respected
+    const [y, m, d] = date.split('-').map(Number);
+    const localDate = new Date(y, m - 1, d);
+
     this.state.update((s) => ({ ...s, currentDate: date, dateRange: null, viewMode: 'month' }));
-    this.ensureDataForDate(new Date(date));
+    this.ensureDataForDate(localDate);
   }
 
   setDateRange(start: string, end: string) {
@@ -153,8 +159,10 @@ export class PlannerStore {
         if (!currentSchedules.has(shiftCode)) {
           currentSchedules.set(shiftCode, new Map());
         }
-        const currentDatesMap = currentSchedules.get(shiftCode)!;
-        datesMap.forEach((code, dateStr) => currentDatesMap.set(dateStr, code));
+        const currentDatesMap = currentSchedules.get(shiftCode);
+        if (currentDatesMap) {
+          datesMap.forEach((code, dateStr) => currentDatesMap.set(dateStr, code));
+        }
       });
 
       return {
@@ -168,7 +176,7 @@ export class PlannerStore {
   updateEntry(entry: ScheduleEntry) {
     this.state.update((s) => {
       const existingIndex = s.entries.findIndex((e) => e.id === entry.id);
-      let newEntries = [...s.entries];
+      const newEntries = [...s.entries];
 
       if (existingIndex > -1) {
         newEntries[existingIndex] = entry;
