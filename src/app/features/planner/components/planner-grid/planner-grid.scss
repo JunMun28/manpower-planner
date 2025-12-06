@@ -4,10 +4,9 @@
   position: relative;
   border: 1px solid #dee2e6;
   background-color: #fff;
-  /* Optional: Set a max-height if you still want scrolling within the page, 
-     but user asked for "auto adjust to table height" which usually means full expansion 
-     or filling parent. If parent has height, 100% works. */
-  height: 100%; 
+  /* Add max-height to ensure sticky headers work by scrolling internally */
+  max-height: calc(100vh - 180px);
+  border-radius: 0.5rem;
 }
 
 .table {

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { PlannerStore } from '../../../../core/store/planner.store';
 import { CellEditorModal } from '../cell-editor-modal/cell-editor-modal';
 import { User, ScheduleEntry } from '../../../../core/models/planner.model';
@@ -31,7 +32,7 @@ interface WeekHeader {
 @Component({
   selector: 'app-planner-grid',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgSelectModule, BsDatepickerModule],
+  imports: [CommonModule, FormsModule, NgSelectModule, BsDatepickerModule, BsDropdownModule],
   templateUrl: './planner-grid.html',
   styleUrl: './planner-grid.scss',
 })
@@ -64,6 +65,17 @@ export class PlannerGrid {
       const start = dates[0].toISOString().split('T')[0];
       const end = dates[1].toISOString().split('T')[0];
       this.store.setDateRange(start, end);
+    }
+  }
+
+  toggleShift(shift: string, event: Event) {
+    event.stopPropagation();
+    event.preventDefault();
+    const current = this.selectedShifts();
+    if (current.includes(shift)) {
+      this.selectedShifts.set(current.filter((s) => s !== shift));
+    } else {
+      this.selectedShifts.set([...current, shift]);
     }
   }
 

@@ -1,35 +1,52 @@
-<div class="d-flex justify-content-between mb-3 p-2 bg-light border rounded">
-  <div class="w-25">
-    <input
-      type="text"
-      placeholder="Select Date Range"
-      class="form-control"
-      bsDaterangepicker
-      [bsConfig]="{
-        adaptivePosition: true,
-        keepDatepickerOpened: false,
-        displayOneMonthRange: false
-      }"
-      [ngModel]="dateRangeValue()"
-      (bsValueChange)="onDateRangeChange($event)"
-    />
-  </div>
-  <div class="w-50">
-    <ng-select
-      [items]="shiftOptions()"
-      bindLabel="label"
-      bindValue="value"
-      [multiple]="true"
-      [closeOnSelect]="false"
-      [ngModel]="selectedShifts()"
-      (ngModelChange)="selectedShifts.set($event)"
-      placeholder="Filter by Shift Code"
-      [clearable]="true"
+<div class="d-flex gap-2 px-3 pt-3 pb-2">
+  <!-- Date Picker Button -->
+  <button
+    class="btn btn-outline-secondary bg-white text-dark d-flex align-items-center gap-2"
+    bsDaterangepicker
+    [bsConfig]="{
+      adaptivePosition: true,
+      keepDatepickerOpened: false,
+      displayOneMonthRange: false,
+      containerClass: 'theme-default'
+    }"
+    [ngModel]="dateRangeValue()"
+    (bsValueChange)="onDateRangeChange($event)"
+  >
+    <i class="bi bi-calendar"></i>
+    <span>
+      {{ dateRangeValue()[0] | date : 'MMM d, y' }} -
+      {{ dateRangeValue()[1] | date : 'MMM d, y' }}
+    </span>
+  </button>
+
+  <!-- Shift Code Dropdown -->
+  <div class="btn-group" dropdown [autoClose]="true">
+    <button
+      dropdownToggle
+      type="button"
+      class="btn btn-outline-secondary bg-white text-dark d-flex align-items-center gap-2"
     >
-    </ng-select>
+      Shift Code <i class="bi bi-chevron-down small"></i>
+    </button>
+    <ul *dropdownMenu class="dropdown-menu" role="menu">
+      <li role="menuitem" *ngFor="let option of shiftOptions()">
+        <button
+          class="dropdown-item d-flex align-items-center gap-2"
+          (click)="toggleShift(option.value, $event)"
+        >
+          <input
+            type="checkbox"
+            class="form-check-input m-0"
+            [checked]="selectedShifts().includes(option.value)"
+            style="pointer-events: none"
+          />
+          {{ option.label }}
+        </button>
+      </li>
+    </ul>
   </div>
 </div>
-<div class="table-responsive planner-table-container">
+<div class="table-responsive planner-table-container mx-3 mb-3">
   <table class="table table-bordered table-hover mb-0">
     <thead>
       <!-- L1: Month Headers -->
