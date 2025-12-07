@@ -354,9 +354,9 @@ export class PlannerGrid {
 
     switch (code) {
       case 'CD':
-        return 'bg-warning-light text-warning-emphasis'; // Working Day
+        return 'grad-work-day'; // Working Day
       case 'CN':
-        return 'bg-blue-light text-blue-emphasis'; // Working Night
+        return 'grad-work-night'; // Working Night
       case 'OD':
       case 'ON':
         return 'bg-light text-secondary'; // Off

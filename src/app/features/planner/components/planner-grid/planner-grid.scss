@@ -1,4 +1,4 @@
-$grid-border-color: #e4e6e8;
+$grid-border-color: #d8d9d9;
 $grid-today-border-color: #568ee8;
 
 .planner-table-container {
@@ -169,6 +169,16 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 .grad-comp {
   background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
   color: #05445e !important;
+}
+
+.grad-work-day {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffecb5 100%);
+  color: #664d03 !important;
+}
+
+.grad-work-night {
+  background: linear-gradient(135deg, #cfe9ff 0%, #b6dffe 100%);
+  color: #052c65 !important;
 }
 
 .group-row td {
