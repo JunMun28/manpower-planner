@@ -174,10 +174,15 @@
               </div>
               <ng-template #badgeTemp>
                 <div class="cell-content badge {{ getEntryClass(entry) }}">
-                  {{ entry.type
-                  }}<span *ngIf="entry.value && entry.value < 1" style="font-size: 0.8em"
-                    >({{ entry.value }})</span
-                  >
+                  <div class="d-flex flex-column align-items-center" style="line-height: 1">
+                    <span>{{ entry.type }}</span>
+                    <span
+                      *ngIf="getEntryValueDisplay(entry) as val"
+                      style="font-size: 0.8em; margin-top: 2px"
+                    >
+                      {{ val }}
+                    </span>
+                  </div>
                 </div>
               </ng-template>
             </ng-container>

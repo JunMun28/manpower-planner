@@ -282,16 +282,16 @@ export class PlannerGrid {
     if (!entry) return '';
     switch (entry.type) {
       case 'AL':
-        return 'bg-success-subtle text-success-emphasis'; // Green for AL
+        return 'grad-al'; // Green for AL
       case 'MC':
-        return 'bg-pink text-pink-emphasis'; // Pink for MC
+        return 'grad-mc'; // Pink for MC
       case 'OT':
         if (entry.shiftType === 'NIGHT') {
-          return 'bg-blue-dark text-white'; // Darker blue for Night OT
+          return 'grad-ot-night'; // Darker blue for Night OT
         }
-        return 'bg-warning-dark text-dark'; // Darker yellow for Day OT
+        return 'grad-ot-day'; // Darker yellow for Day OT
       case 'COMP':
-        return 'bg-info-subtle text-info';
+        return 'grad-comp';
       case 'PRESENT':
         // PRESENT cells are now transparent/empty by default to show underlying status color
         return '';
@@ -366,5 +366,20 @@ export class PlannerGrid {
       default:
         return '';
     }
+  }
+
+  getEntryValueDisplay(entry: ScheduleEntry): string | null {
+    if (entry.value === undefined || entry.value === null) return null;
+
+    if (entry.type === 'OT') {
+      return `${entry.value}H`;
+    }
+
+    // For absences (AL, MC, COMP), show if < 1
+    if (['AL', 'MC', 'COMP'].includes(entry.type) && entry.value < 1 && entry.value > 0) {
+      return `${entry.value}D`;
+    }
+
+    return null;
   }
 }
