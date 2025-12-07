@@ -1,8 +1,10 @@
+$grid-border-color: #c7c7c9;
+
 .planner-table-container {
   /* Auto adjust height - remove fixed heights */
   overflow: auto;
   position: relative;
-  border: 1px solid #dee2e6;
+  border: 1px solid $grid-border-color;
   background-color: #fff;
   /* Add max-height to ensure sticky headers work by scrolling internally */
   max-height: calc(100vh - 180px);
@@ -14,10 +16,14 @@
   border-spacing: 0;
   width: 100%; /* Auto fill window width */
   min-width: max-content; /* Ensure it expands if content is too wide */
+  border-color: $grid-border-color;
   
   th, td {
     vertical-align: top; /* Align all content to top */
-    border-right-width: 0; // Avoid double borders if possible, standard BS table borders are fine
+    border-right: 1px solid $grid-border-color;
+    border-bottom: 1px solid $grid-border-color;
+    border-top: 0;
+    border-left: 0;
   }
 
   /* Enforce cell height consistency */
@@ -32,7 +38,7 @@
   left: 0;
   z-index: 2;
   background-color: #fff; /* Ensure opacity */
-  border-right: 1px solid #dee2e6 !important;
+  border-right: 1px solid $grid-border-color !important;
   box-shadow: 2px 0 5px rgba(0,0,0,0.05);
 }
 
@@ -41,7 +47,7 @@
   left: 0;
   z-index: 4 !important; /* Higher than other headers */
   background-color: #f8f9fa;
-  border-right: 1px solid #dee2e6 !important;
+  border-right: 1px solid $grid-border-color !important;
 }
 
 /* Sticky Headers (Top) */
@@ -50,28 +56,28 @@ thead th {
   top: 0;
   z-index: 1;
   background-color: #f8f9fa; /* Match BS light bg */
+  font-size: 1rem; /* Ensure larger font size for headers */
 }
 
 /* Adjust top offsets for stacked headers */
 /* 
-   We have 4 header rows. 
+   We have 3 header rows. 
    We need to calculate top offset for each if we want them ALL to stick.
-   Row height approx 30-40px.
 */
-thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 30px; }
-thead tr:nth-child(2) th { top: 30px; height: 30px; z-index: 1;}
-thead tr:nth-child(3) th { top: 60px; height: 45px; z-index: 1;}
+thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 45px; z-index: 3; }
+thead tr:nth-child(2) th { top: 45px; height: 45px; z-index: 2;}
+thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 
 /* Fix the sticky-col-header to span full height */
 .sticky-col-header {
   top: 0;
-  height: 105px; /* Sum of 3 rows (30+30+45) */
+  height: 150px; /* Sum of 3 rows (45+45+60) */
 }
 
 /* Styling */
 .weekend-header {
-  background-color: #fcfcfc;
-  color: #dc3545;
+  background-color: #fff; /* White background for headers as per image */
+  /* Color handled by text-danger utility in HTML */
 }
 
 .weekend-cell {

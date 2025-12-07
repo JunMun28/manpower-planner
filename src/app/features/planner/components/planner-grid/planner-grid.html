@@ -60,11 +60,17 @@
     <thead>
       <!-- L1: Month Headers -->
       <tr>
-        <th class="sticky-col-header z-index-3" rowspan="3" style="min-width: 250px">Employee</th>
+        <th
+          class="sticky-col-header z-index-3 text-uppercase fw-bold align-middle ps-3"
+          rowspan="3"
+          style="min-width: 250px"
+        >
+          Employee
+        </th>
         <th
           *ngFor="let month of monthHeaders()"
           [attr.colspan]="month.colspan"
-          class="text-center bg-light"
+          class="text-center bg-light fw-bold"
         >
           {{ month.label }}
         </th>
@@ -74,7 +80,7 @@
         <th
           *ngFor="let week of weekHeaders()"
           [attr.colspan]="week.colspan"
-          class="text-center bg-white small text-muted"
+          class="text-start ps-3 bg-light fw-bold text-dark"
         >
           {{ week.label }}
         </th>
@@ -83,13 +89,15 @@
       <tr>
         <th
           *ngFor="let col of dateColumns()"
-          class="text-center"
+          class="text-center bg-white"
           [class.weekend-header]="col.isWeekend"
           style="min-width: 40px"
         >
           <div class="d-flex flex-column align-items-center justify-content-center">
-            <span class="small text-muted">{{ col.dayName }}</span>
-            <span class="fw-medium">{{ col.dayNumber }}</span>
+            <span [class.text-danger]="col.isWeekend" [class.text-muted]="!col.isWeekend">{{
+              col.dayName
+            }}</span>
+            <span class="fw-bold" [class.text-danger]="col.isWeekend">{{ col.dayNumber }}</span>
           </div>
         </th>
       </tr>

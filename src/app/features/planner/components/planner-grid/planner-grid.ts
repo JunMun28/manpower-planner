@@ -139,7 +139,7 @@ export class PlannerGrid {
         dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
         dayNumber: String(d.getDate()),
         isWeekend: d.getDay() === 0 || d.getDay() === 6,
-        weekStr: `W${this.getWeek(d)}`,
+        weekStr: `WW${this.getWeek(d)}`,
         monthStr: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
       });
       iter.setDate(iter.getDate() + 1);
