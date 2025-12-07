@@ -162,7 +162,7 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 }
 
 .grad-ot-night {
-  background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
   color: #003366 !important;
 }
 
@@ -197,41 +197,51 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
   z-index: 2;
 }
 
-/* Tooltip Glassmorphism */
-::ng-deep .glass-tooltip-container {
-  opacity: 1 !important;
-  
-  .tooltip-inner {
-    background: rgba(22, 28, 36, 0.85); // Dark background
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
-    border-radius: 12px;
-    padding: 0; // Remove default padding
-    max-width: 320px; 
-    min-width: 220px;
-    color: white;
-    font-family: inherit;
-  }
-
-  .tooltip-arrow::before {
-    border-top-color: rgba(22, 28, 36, 0.85) !important;
-    border-bottom-color: rgba(22, 28, 36, 0.85) !important;
-  }
-  
-  &.bs-tooltip-bottom .tooltip-arrow::before {
-     border-bottom-color: rgba(22, 28, 36, 0.85) !important;
-  }
-  &.bs-tooltip-top .tooltip-arrow::before {
-     border-top-color: rgba(22, 28, 36, 0.85) !important;
-  }
-}
 
 .glass-tooltip-content {
   padding: 12px;
   
   img {
     object-fit: cover;
+  }
+}
+
+/* Tooltip Glassmorphism - Custom Class */
+::ng-deep .glass-tooltip-container {
+  opacity: 1 !important;
+  
+  .tooltip-inner {
+    background: rgba(255, 255, 255, 0.98) !important; // White background
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 0; // Remove default padding
+    max-width: 320px; 
+    min-width: 220px;
+    color: #212529; // Dark text
+    font-family: inherit;
+  }
+
+  // Handle arrows for different placements
+  &.bs-tooltip-top .tooltip-arrow::before,
+  &.bs-tooltip-auto[data-popper-placement^="top"] .tooltip-arrow::before {
+    border-top-color: rgba(255, 255, 255, 0.98) !important;
+  }
+
+  &.bs-tooltip-bottom .tooltip-arrow::before,
+  &.bs-tooltip-auto[data-popper-placement^="bottom"] .tooltip-arrow::before {
+    border-bottom-color: rgba(255, 255, 255, 0.98) !important;
+  }
+
+  &.bs-tooltip-start .tooltip-arrow::before,
+  &.bs-tooltip-auto[data-popper-placement^="left"] .tooltip-arrow::before {
+    border-left-color: rgba(255, 255, 255, 0.98) !important;
+  }
+
+  &.bs-tooltip-end .tooltip-arrow::before,
+  &.bs-tooltip-auto[data-popper-placement^="right"] .tooltip-arrow::before {
+    border-right-color: rgba(255, 255, 255, 0.98) !important;
   }
 }
