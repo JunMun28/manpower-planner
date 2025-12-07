@@ -5,6 +5,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { PlannerStore } from '../../../../core/store/planner.store';
 import { CellEditorModal } from '../cell-editor-modal/cell-editor-modal';
 import type { User, ScheduleEntry } from '../../../../core/models/planner.model';
@@ -34,7 +35,14 @@ interface WeekHeader {
 @Component({
   selector: 'app-planner-grid',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgSelectModule, BsDatepickerModule, BsDropdownModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    NgSelectModule,
+    BsDatepickerModule,
+    BsDropdownModule,
+    TooltipModule,
+  ],
   templateUrl: './planner-grid.html',
   styleUrl: './planner-grid.scss',
 })

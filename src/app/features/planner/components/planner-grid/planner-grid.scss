@@ -196,3 +196,42 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
   background-color: #e9ecef;
   z-index: 2;
 }
+
+/* Tooltip Glassmorphism */
+::ng-deep .glass-tooltip-container {
+  opacity: 1 !important;
+  
+  .tooltip-inner {
+    background: rgba(22, 28, 36, 0.85); // Dark background
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 0; // Remove default padding
+    max-width: 320px; 
+    min-width: 220px;
+    color: white;
+    font-family: inherit;
+  }
+
+  .tooltip-arrow::before {
+    border-top-color: rgba(22, 28, 36, 0.85) !important;
+    border-bottom-color: rgba(22, 28, 36, 0.85) !important;
+  }
+  
+  &.bs-tooltip-bottom .tooltip-arrow::before {
+     border-bottom-color: rgba(22, 28, 36, 0.85) !important;
+  }
+  &.bs-tooltip-top .tooltip-arrow::before {
+     border-top-color: rgba(22, 28, 36, 0.85) !important;
+  }
+}
+
+.glass-tooltip-content {
+  padding: 12px;
+  
+  img {
+    object-fit: cover;
+  }
+}
