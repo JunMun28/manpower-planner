@@ -15,6 +15,7 @@ interface DateColumn {
   dayName: string; // Mon, Tue
   dayNumber: string; // 01, 02
   isWeekend: boolean;
+  isToday: boolean; // Add isToday flag
   weekStr: string; // W1, W2
   monthStr: string; // January 2024
 }
@@ -42,6 +43,7 @@ export class PlannerGrid {
 
   // Filter State
   selectedShifts = signal<string[]>([]);
+  weekType = signal<'CW' | 'WW'>('CW');
 
   // Date Picker State
   dateRangeValue = signal<Date[]>([]);
@@ -102,6 +104,10 @@ export class PlannerGrid {
     }
   }
 
+  setWeekType(type: 'CW' | 'WW') {
+    this.weekType.set(type);
+  }
+
   // Shift Options
   shiftOptions = computed(() => {
     const users = this.store.users();
@@ -130,16 +136,21 @@ export class PlannerGrid {
 
     const cols: DateColumn[] = [];
     const iter = new Date(start);
+    const type = this.weekType();
+    const todayStr = new Date().toISOString().split('T')[0]; // Get today's date YYYY-MM-DD
 
     while (iter <= end) {
       const d = new Date(iter);
+      const dateStr = d.toISOString().split('T')[0];
+
       cols.push({
         date: d,
-        dateStr: d.toISOString().split('T')[0],
+        dateStr: dateStr,
         dayName: d.toLocaleDateString('en-US', { weekday: 'short' }),
         dayNumber: String(d.getDate()),
         isWeekend: d.getDay() === 0 || d.getDay() === 6,
-        weekStr: `WW${this.getWeek(d)}`,
+        isToday: dateStr === todayStr, // Check if column date is today
+        weekStr: `${type}${this.getWeek(d, type)}`,
         monthStr: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
       });
       iter.setDate(iter.getDate() + 1);
@@ -230,9 +241,23 @@ export class PlannerGrid {
   });
 
   // Helpers
-  getWeek(d: Date) {
-    const onejan = new Date(d.getFullYear(), 0, 1);
-    const millis = d.getTime() - onejan.getTime();
+  getWeek(d: Date, type: 'CW' | 'WW') {
+    const targetDate = new Date(d);
+
+    // Adjust to align week starts:
+    // CW: Sunday to Saturday (Sunday start)
+    // WW: Friday to Thursday (Friday start)
+
+    if (type === 'WW') {
+      // Shift +1: Friday becomes Saturday (which is our base "start" logic apparently)
+      targetDate.setDate(targetDate.getDate() + 1);
+    } else {
+      // Shift -1: Sunday becomes Saturday
+      targetDate.setDate(targetDate.getDate() - 1);
+    }
+
+    const onejan = new Date(targetDate.getFullYear(), 0, 1);
+    const millis = targetDate.getTime() - onejan.getTime();
     return Math.ceil((millis / 86400000 + onejan.getDay() + 1) / 7);
   }
 

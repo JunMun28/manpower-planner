@@ -1,4 +1,5 @@
-$grid-border-color: #c7c7c9;
+$grid-border-color: #e4e6e8;
+$grid-today-border-color: #568ee8;
 
 .planner-table-container {
   /* Auto adjust height - remove fixed heights */
@@ -82,6 +83,36 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 
 .weekend-cell {
   background-color: rgba(0, 0, 0, 0.02);
+}
+
+.today-header {
+  background-color: #e7f1ff !important; /* Light blue highlight for today's header */
+  //   border-bottom: 2px solid $grid-today-border-color !important; /* Accent border */
+  border-left: 2px solid $grid-today-border-color !important;
+  border-right: 2px solid $grid-today-border-color !important;
+  border-top: 2px solid $grid-today-border-color !important;
+}
+
+.today-cell {
+  /* Removed background-color to preserve original cell colors */
+  position: relative;
+  
+  /* Vertical borders to make it pop */
+  border-left: 2px solid $grid-today-border-color !important;
+  border-right: 2px solid $grid-today-border-color !important;
+
+  /* Overlay background with transparency */
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(91, 141, 216, 0.1); /* Light blue tint */
+    pointer-events: none; /* Allow clicks to pass through */
+    z-index: 1;
+  }
 }
 
 .clickable-cell {

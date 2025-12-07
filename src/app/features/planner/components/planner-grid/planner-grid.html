@@ -1,4 +1,24 @@
 <div class="d-flex gap-2 px-3 pt-3 pb-2">
+  <!-- Week Type Toggle -->
+  <div class="btn-group">
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [class.active]="weekType() === 'CW'"
+      (click)="setWeekType('CW')"
+    >
+      CW
+    </button>
+    <button
+      type="button"
+      class="btn btn-outline-secondary"
+      [class.active]="weekType() === 'WW'"
+      (click)="setWeekType('WW')"
+    >
+      WW
+    </button>
+  </div>
+
   <!-- Date Picker Button -->
   <button
     class="btn btn-outline-secondary bg-white text-dark d-flex align-items-center gap-2"
@@ -91,6 +111,7 @@
           *ngFor="let col of dateColumns()"
           class="text-center bg-white"
           [class.weekend-header]="col.isWeekend"
+          [class.today-header]="col.isToday"
           style="min-width: 40px"
         >
           <div class="d-flex flex-column align-items-center justify-content-center">
@@ -113,6 +134,7 @@
             *ngFor="let col of dateColumns()"
             class="text-center small fw-medium"
             [class.weekend-cell]="col.isWeekend"
+            [class.today-cell]="col.isToday"
             [innerHTML]="getGroupSchedule(group.shiftCode, col.dateStr)"
           ></td>
         </tr>
@@ -138,6 +160,7 @@
             *ngFor="let col of dateColumns()"
             class="text-center clickable-cell"
             [class.weekend-cell]="col.isWeekend"
+            [class.today-cell]="col.isToday"
             [ngClass]="getCellClass(user, col.dateStr)"
             (click)="onCellClick(user, col.dateStr, getEntry(user.id, col.dateStr))"
           >
