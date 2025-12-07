@@ -74,6 +74,39 @@
       </li>
     </ul>
   </div>
+
+  <!-- Name Search -->
+  <div style="width: 300px">
+    <ng-select
+      [items]="userOptions()"
+      [multiple]="true"
+      [closeOnSelect]="false"
+      [searchable]="true"
+      groupBy="shift"
+      bindLabel="name"
+      bindValue="id"
+      placeholder="Select employees..."
+      [ngModel]="selectedUserIds()"
+      (ngModelChange)="selectedUserIds.set($event)"
+      class="custom-ng-select"
+    >
+      <ng-template ng-option-tmp let-item="item" let-item$="item$">
+        <div class="d-flex align-items-center">
+          <img
+            [src]="item.avatarUrl"
+            class="rounded-circle me-2"
+            width="24"
+            height="24"
+            alt="Avatar"
+          />
+          <span>{{ item.name }}</span>
+        </div>
+      </ng-template>
+      <ng-template ng-optgroup-tmp let-item="item">
+        <span class="fw-bold text-secondary small">Shift: {{ item.shift || 'Unassigned' }}</span>
+      </ng-template>
+    </ng-select>
+  </div>
 </div>
 <div class="table-responsive planner-table-container mx-3 mb-3">
   <table class="table table-bordered table-hover mb-0">
@@ -114,7 +147,6 @@
           [class.weekend-header]="col.isWeekend"
           [class.today-header]="col.isToday"
           [class.week-start-border]="col.isWeekStart && !first"
-          style="min-width: 40px"
         >
           <div class="d-flex flex-column align-items-center justify-content-center">
             <span [class.text-danger]="col.isWeekend" [class.text-muted]="!col.isWeekend">{{
@@ -129,7 +161,7 @@
       <ng-container *ngFor="let group of groupedUsers()">
         <!-- Group Row -->
         <tr class="table-secondary group-row">
-          <td class="sticky-col fw-bold">
+          <td class="sticky-col fw-bold align-bottom pb-2">
             <i class="bi bi-people-fill me-2"></i> Shift: {{ group.shiftCode }}
           </td>
           <td
@@ -145,7 +177,11 @@
         <!-- User Rows -->
         <tr *ngFor="let user of group.users">
           <td class="sticky-col bg-white">
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 justify-content-end text-end">
+              <div class="d-flex flex-column lh-1">
+                <span class="fw-medium">{{ user.name }}</span>
+                <span class="small text-muted">{{ user.employeeNumber }}</span>
+              </div>
               <img
                 [src]="user.avatarUrl"
                 class="rounded-circle"
@@ -153,10 +189,6 @@
                 height="32"
                 alt="Avatar"
               />
-              <div class="d-flex flex-column lh-1">
-                <span class="fw-medium">{{ user.name }}</span>
-                <span class="small text-muted">{{ user.jobTitle }}</span>
-              </div>
             </div>
           </td>
           <td

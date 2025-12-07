@@ -67,7 +67,13 @@ thead th {
 */
 thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 45px; z-index: 3; }
 thead tr:nth-child(2) th { top: 45px; height: 45px; z-index: 2;}
-thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
+thead tr:nth-child(3) th { 
+  top: 90px; 
+  height: 60px; 
+  z-index: 1;
+  min-width: 50px; /* Ensure uniform width */
+  width: 50px;
+}
 
 /* Fix the sticky-col-header to span full height */
 .sticky-col-header {
@@ -147,8 +153,8 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 
 /* Gradients for Entry Types */
 .grad-al {
-  background: linear-gradient(135deg, #a8e6cf 0%, #dcedc1 100%);
-  color: #1a5e3a !important;
+  background: linear-gradient(135deg, #56f08e 0%, #1cc4b4 100%);
+  color: #0c3e26 !important;
 }
 
 .grad-mc {
@@ -157,7 +163,7 @@ thead tr:nth-child(3) th { top: 90px; height: 60px; z-index: 1;}
 }
 
 .grad-ot-day {
-  background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+  background: linear-gradient(135deg, #FFD200 0%, #F7971E 100%);
   color: #663c00 !important;
 }
 

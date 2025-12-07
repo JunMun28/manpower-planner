@@ -52,6 +52,7 @@ export class PlannerGrid {
 
   // Filter State
   selectedShifts = signal<string[]>([]);
+  selectedUserIds = signal<string[]>([]);
   weekType = signal<'CW' | 'WW'>('CW');
 
   // Date Picker State
@@ -124,6 +125,16 @@ export class PlannerGrid {
     return Array.from(shifts)
       .sort()
       .map((code) => ({ label: code, value: code }));
+  });
+
+  // User Options for Filter
+  userOptions = computed(() => {
+    return this.store.users().map((u) => ({
+      id: u.id,
+      name: u.name,
+      shift: u.shiftCode || 'Unassigned',
+      avatarUrl: u.avatarUrl,
+    }));
   });
 
   // Date Range Configuration
@@ -236,13 +247,19 @@ export class PlannerGrid {
   groupedUsers = computed(() => {
     const users = this.store.users();
     const groups = new Map<string, User[]>();
-    const filter = this.selectedShifts();
+    const shiftFilter = this.selectedShifts();
+    const userFilter = this.selectedUserIds();
 
     users.forEach((user) => {
       const shift = user.shiftCode || 'Unassigned';
 
-      // Filter logic: if filter is empty, show all. If not, check if shift is in the selected list.
-      if (filter.length > 0 && !filter.includes(shift)) {
+      // Filter by shift
+      if (shiftFilter.length > 0 && !shiftFilter.includes(shift)) {
+        return;
+      }
+
+      // Filter by user
+      if (userFilter.length > 0 && !userFilter.includes(user.id)) {
         return;
       }
 

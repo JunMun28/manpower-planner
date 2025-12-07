@@ -23,6 +23,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=1',
         shiftCode: '1DAY',
         jobTitle: 'Senior Dev',
+        employeeNumber: '1177291',
       },
       {
         id: '2',
@@ -30,6 +31,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=2',
         shiftCode: '1DAY',
         jobTitle: 'Developer',
+        employeeNumber: '1177292',
       },
       {
         id: '3',
@@ -37,6 +39,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=3',
         shiftCode: '8CRA',
         jobTitle: 'QA Lead',
+        employeeNumber: '1177293',
       },
       {
         id: '4',
@@ -44,6 +47,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=4',
         shiftCode: '8CRB',
         jobTitle: 'QA',
+        employeeNumber: '1177294',
       },
       {
         id: '5',
@@ -51,6 +55,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=5',
         shiftCode: '8CRC',
         jobTitle: 'Support',
+        employeeNumber: '1177295',
       },
       {
         id: '6',
@@ -58,6 +63,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=6',
         shiftCode: '8CRD',
         jobTitle: 'Manager',
+        employeeNumber: '1177296',
       },
       {
         id: '7',
@@ -65,6 +71,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=7',
         shiftCode: '1DAY',
         jobTitle: 'Partner',
+        employeeNumber: '1177297',
       },
       {
         id: '8',
@@ -72,6 +79,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=8',
         shiftCode: '8CRA',
         jobTitle: 'COO',
+        employeeNumber: '1177298',
       },
       {
         id: '9',
@@ -79,6 +87,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=9',
         shiftCode: '8CRB',
         jobTitle: 'Managing Partner',
+        employeeNumber: '1177299',
       },
       {
         id: '10',
@@ -86,6 +95,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=10',
         shiftCode: '8CRC',
         jobTitle: 'Senior Associate',
+        employeeNumber: '1177300',
       },
       {
         id: '11',
@@ -93,6 +103,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=11',
         shiftCode: '8CRD',
         jobTitle: 'Partner',
+        employeeNumber: '1177301',
       },
       {
         id: '12',
@@ -100,41 +111,47 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=12',
         shiftCode: '1DAY',
         jobTitle: 'Head of Admissions',
+        employeeNumber: '1177302',
       },
       {
         id: '13',
-        name: 'Harold Gunderson',
+        name: 'Sean Cahill',
         avatarUrl: 'https://i.pravatar.cc/150?u=13',
-        shiftCode: '8CRA',
-        jobTitle: 'Associate',
+        shiftCode: '1DAY',
+        jobTitle: 'Prosecutor',
+        employeeNumber: '1177303',
       },
       {
         id: '14',
-        name: 'Travis Tanner',
+        name: 'Harold Gunderson',
         avatarUrl: 'https://i.pravatar.cc/150?u=14',
-        shiftCode: '8CRB',
-        jobTitle: 'Senior Partner',
+        shiftCode: '8CRA',
+        jobTitle: 'Associate',
+        employeeNumber: '1177304',
       },
       {
         id: '15',
+        name: 'Travis Tanner',
+        avatarUrl: 'https://i.pravatar.cc/150?u=15',
+        shiftCode: '8CRB',
+        jobTitle: 'Partner',
+        employeeNumber: '1177305',
+      },
+      {
+        id: '16',
         name: 'Dana Scott',
         avatarUrl: 'https://i.pravatar.cc/150?u=15',
         shiftCode: '8CRC',
         jobTitle: 'Senior Partner',
+        employeeNumber: '1177306',
       },
       {
-        id: '16',
+        id: '17',
         name: 'Jeff Malone',
         avatarUrl: 'https://i.pravatar.cc/150?u=16',
         shiftCode: '8CRD',
         jobTitle: 'Senior Partner',
-      },
-      {
-        id: '17',
-        name: 'Sean Cahill',
-        avatarUrl: 'https://i.pravatar.cc/150?u=17',
-        shiftCode: '1DAY',
-        jobTitle: 'Prosecutor',
+        employeeNumber: '1177307',
       },
       {
         id: '18',
@@ -142,6 +159,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=18',
         shiftCode: '8CRA',
         jobTitle: 'Legal Secretary',
+        employeeNumber: '1177308',
       },
       {
         id: '19',
@@ -149,6 +167,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=19',
         shiftCode: '8CRB',
         jobTitle: 'Co-Founder',
+        employeeNumber: '1177309',
       },
       {
         id: '20',
@@ -156,6 +175,7 @@ export class MockDataService {
         avatarUrl: 'https://i.pravatar.cc/150?u=20',
         shiftCode: '8CRC',
         jobTitle: 'Investor',
+        employeeNumber: '1177310',
       },
     ];
   }

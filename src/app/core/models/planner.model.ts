@@ -11,6 +11,7 @@ export interface User {
   avatarUrl: string;
   shiftCode: string; // Links to Shift
   jobTitle?: string;
+  employeeNumber?: string;
 }
 
 export type LeaveType = 'AL' | 'MC' | 'OT' | 'COMP' | 'PRESENT';
