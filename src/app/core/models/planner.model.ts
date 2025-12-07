@@ -27,6 +27,7 @@ export interface ScheduleEntry {
   shiftType?: 'DAY' | 'NIGHT'; // Added to distinguish between day and night shifts for coloring
   jobAssignment?: string;
   comment?: string;
+  status?: 'PLANNED' | 'SUBMITTED' | 'APPROVED'; // Workflow status
 }
 
 export interface PlannerState {

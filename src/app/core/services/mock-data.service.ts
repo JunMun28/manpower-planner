@@ -280,6 +280,10 @@ export class MockDataService {
           let value = 1.0;
           if (type !== 'PRESENT' && Math.random() > 0.8) value = 0.5;
 
+          // Workflow status logic
+          const statuses: ('PLANNED' | 'SUBMITTED' | 'APPROVED')[] = ['PLANNED', 'SUBMITTED', 'APPROVED'];
+          const status = statuses[Math.floor(Math.random() * statuses.length)];
+
           entries.push({
             id: crypto.randomUUID(),
             userId: user.id,
@@ -287,6 +291,7 @@ export class MockDataService {
             type: type,
             value: value,
             shiftType: shiftType,
+            status: status,
             comment: type === 'AL' ? 'Vacation' : undefined,
             jobAssignment: type === 'PRESENT' ? 'Plant' : undefined,
           });

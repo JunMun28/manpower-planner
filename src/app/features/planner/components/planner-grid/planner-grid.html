@@ -221,6 +221,18 @@
                     >
                       {{ val }}
                     </span>
+                    <!-- Approved Checkmark -->
+                    <i
+                      *ngIf="entry.status === 'APPROVED'"
+                      class="bi bi-check-circle-fill position-absolute text-success bg-white rounded-circle"
+                      style="top: -4px; right: -4px; font-size: 0.8rem; padding: 1px"
+                    ></i>
+                    <!-- Submitted Clock/Waiting -->
+                    <i
+                      *ngIf="entry.status === 'SUBMITTED'"
+                      class="bi bi-clock-fill position-absolute text-warning bg-white rounded-circle"
+                      style="top: -4px; right: -4px; font-size: 0.8rem; padding: 1px"
+                    ></i>
                   </div>
                 </div>
 
@@ -253,6 +265,14 @@
                           >{{ entry.type }}
                           <span *ngIf="entry.value">- {{ entry.value }} Hours</span></span
                         >
+                      </div>
+                      <div class="d-flex align-items-center mt-1">
+                        <i class="bi bi-info-circle me-2 text-muted"></i>
+                        <span
+                          class="text-capitalize badge bg-secondary bg-opacity-10 text-dark border border-secondary border-opacity-10 fw-normal"
+                        >
+                          {{ entry.status || 'PLANNED' }}
+                        </span>
                       </div>
                     </div>
                     <div

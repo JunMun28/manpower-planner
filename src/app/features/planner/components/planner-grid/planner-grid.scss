@@ -151,6 +151,47 @@ thead tr:nth-child(3) th {
   }
 }
 
+/* Status Styling */
+.status-planned {
+  position: relative;
+  overflow: hidden;
+
+  /* Diagonal stripes pattern using pseudo-element to preserve background gradient */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.15) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.15) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 16px 16px;
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.status-submitted {
+  /* Solid gradient (default base class) */
+  /* No stripes */
+  position: relative; /* Context for absolute icon if needed */
+}
+
+.status-approved {
+  /* Solid gradient */
+  /* No stripes */
+  position: relative; /* Context for absolute icon if needed */
+}
+
 /* Gradients for Entry Types */
 .grad-al {
   background: linear-gradient(135deg, #56f08e 0%, #1cc4b4 100%);

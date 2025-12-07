@@ -305,24 +305,42 @@ export class PlannerGrid {
 
   getEntryClass(entry: ScheduleEntry | undefined): string {
     if (!entry) return '';
+
+    let baseClass = '';
     switch (entry.type) {
       case 'AL':
-        return 'grad-al'; // Green for AL
+        baseClass = 'grad-al'; // Green for AL
+        break;
       case 'MC':
-        return 'grad-mc'; // Pink for MC
+        baseClass = 'grad-mc'; // Pink for MC
+        break;
       case 'OT':
         if (entry.shiftType === 'NIGHT') {
-          return 'grad-ot-night'; // Darker blue for Night OT
+          baseClass = 'grad-ot-night'; // Darker blue for Night OT
+        } else {
+          baseClass = 'grad-ot-day'; // Darker yellow for Day OT
         }
-        return 'grad-ot-day'; // Darker yellow for Day OT
+        break;
       case 'COMP':
-        return 'grad-comp';
+        baseClass = 'grad-comp';
+        break;
       case 'PRESENT':
         // PRESENT cells are now transparent/empty by default to show underlying status color
         return '';
       default:
-        return 'bg-light text-dark';
+        baseClass = 'bg-light text-dark';
     }
+
+    // Append status-based class
+    if (entry.status === 'SUBMITTED') {
+      baseClass += ' status-submitted';
+    } else if (entry.status === 'APPROVED') {
+      baseClass += ' status-approved';
+    } else {
+      baseClass += ' status-planned';
+    }
+
+    return baseClass;
   }
 
   // Get background color for the cell based on the schedule
