@@ -16,6 +16,7 @@ interface DateColumn {
   dayNumber: string; // 01, 02
   isWeekend: boolean;
   isToday: boolean; // Add isToday flag
+  isWeekStart: boolean; // First day of the CW/WW
   weekStr: string; // W1, W2
   monthStr: string; // January 2024
 }
@@ -142,6 +143,17 @@ export class PlannerGrid {
     while (iter <= end) {
       const d = new Date(iter);
       const dateStr = d.toISOString().split('T')[0];
+      const dayOfWeek = d.getDay(); // 0 (Sun) - 6 (Sat)
+
+      // Determine if this is the start of a week based on type
+      let isWeekStart = false;
+      if (type === 'CW') {
+        // CW starts on Sunday (0)
+        isWeekStart = dayOfWeek === 0;
+      } else {
+        // WW starts on Friday (5)
+        isWeekStart = dayOfWeek === 5;
+      }
 
       cols.push({
         date: d,
@@ -150,6 +162,7 @@ export class PlannerGrid {
         dayNumber: String(d.getDate()),
         isWeekend: d.getDay() === 0 || d.getDay() === 6,
         isToday: dateStr === todayStr, // Check if column date is today
+        isWeekStart: isWeekStart,
         weekStr: `${type}${this.getWeek(d, type)}`,
         monthStr: d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
       });

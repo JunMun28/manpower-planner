@@ -98,9 +98,10 @@
       <!-- L2: Week Headers -->
       <tr>
         <th
-          *ngFor="let week of weekHeaders()"
+          *ngFor="let week of weekHeaders(); let first = first"
           [attr.colspan]="week.colspan"
           class="text-start ps-3 bg-light fw-bold text-dark"
+          [class.week-start-border]="!first"
         >
           {{ week.label }}
         </th>
@@ -108,10 +109,11 @@
       <!-- L3: Day Names & Dates -->
       <tr>
         <th
-          *ngFor="let col of dateColumns()"
+          *ngFor="let col of dateColumns(); let first = first"
           class="text-center bg-white"
           [class.weekend-header]="col.isWeekend"
           [class.today-header]="col.isToday"
+          [class.week-start-border]="col.isWeekStart && !first"
           style="min-width: 40px"
         >
           <div class="d-flex flex-column align-items-center justify-content-center">
@@ -131,10 +133,11 @@
             <i class="bi bi-people-fill me-2"></i> Shift: {{ group.shiftCode }}
           </td>
           <td
-            *ngFor="let col of dateColumns()"
+            *ngFor="let col of dateColumns(); let first = first"
             class="text-center small fw-medium"
             [class.weekend-cell]="col.isWeekend"
             [class.today-cell]="col.isToday"
+            [class.week-start-border]="col.isWeekStart && !first"
             [innerHTML]="getGroupSchedule(group.shiftCode, col.dateStr)"
           ></td>
         </tr>
@@ -157,10 +160,11 @@
             </div>
           </td>
           <td
-            *ngFor="let col of dateColumns()"
+            *ngFor="let col of dateColumns(); let first = first"
             class="text-center clickable-cell"
             [class.weekend-cell]="col.isWeekend"
             [class.today-cell]="col.isToday"
+            [class.week-start-border]="col.isWeekStart && !first"
             [ngClass]="getCellClass(user, col.dateStr)"
             (click)="onCellClick(user, col.dateStr, getEntry(user.id, col.dateStr))"
           >
