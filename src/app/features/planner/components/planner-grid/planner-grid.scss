@@ -138,6 +138,7 @@ thead tr:nth-child(3) th {
   align-items: center;
   justify-content: center;
   min-height: 48px; /* Match row height minus borders roughly */
+  position: relative; /* Ensure absolute children are positioned relative to this */
   
   &.badge {
     border-radius: 6px; 
@@ -238,7 +239,8 @@ thead tr:nth-child(3) th {
 .group-row td {
   background-color: #e9ecef; /* BS secondary-subtle-ish */
   position: sticky; /* Keep group headers sticky on scroll? Optional */
-  /* If we want the group row sticky label: */
+  padding: 0 !important;
+  vertical-align: top;
 }
 
 .week-start-border {
@@ -249,6 +251,7 @@ thead tr:nth-child(3) th {
 .group-row .sticky-col {
   background-color: #e9ecef;
   z-index: 2;
+  padding-left: 1rem !important;
 }
 
 

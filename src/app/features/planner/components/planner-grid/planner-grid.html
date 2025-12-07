@@ -161,7 +161,7 @@
       <ng-container *ngFor="let group of groupedUsers()">
         <!-- Group Row -->
         <tr class="table-secondary group-row">
-          <td class="sticky-col fw-bold align-bottom pb-2">
+          <td class="sticky-col fw-bold align-middle">
             <i class="bi bi-people-fill me-2"></i> Shift: {{ group.shiftCode }}
           </td>
           <td
@@ -178,7 +178,7 @@
         <tr *ngFor="let user of group.users">
           <td class="sticky-col bg-white">
             <div class="d-flex align-items-center gap-2 justify-content-end text-end">
-              <div class="d-flex flex-column lh-1">
+              <div class="d-flex flex-column lh-1 gap-1">
                 <span class="fw-medium">{{ user.name }}</span>
                 <span class="small text-muted">{{ user.employeeNumber }}</span>
               </div>
@@ -202,7 +202,12 @@
           >
             <ng-container *ngIf="getEntry(user.id, col.dateStr) as entry">
               <div *ngIf="entry.type === 'PRESENT'; else badgeTemp" class="cell-content">
-                <!-- Removed tick icon -->
+                <!-- Comment Indicator -->
+                <i
+                  *ngIf="entry.comment"
+                  class="bi bi-chat-dots-fill position-absolute text-secondary"
+                  style="top: 2px; right: 2px; font-size: 0.7rem"
+                ></i>
               </div>
               <ng-template #badgeTemp>
                 <div
@@ -232,6 +237,17 @@
                       *ngIf="entry.status === 'SUBMITTED'"
                       class="bi bi-clock-fill position-absolute text-warning bg-white rounded-circle"
                       style="top: -4px; right: -4px; font-size: 0.8rem; padding: 1px"
+                    ></i>
+                    <!-- Comment Indicator -->
+                    <i
+                      *ngIf="entry.comment"
+                      class="bi bi-chat-dots-fill position-absolute text-white"
+                      style="
+                        bottom: 2px;
+                        right: 2px;
+                        font-size: 0.65rem;
+                        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+                      "
                     ></i>
                   </div>
                 </div>
