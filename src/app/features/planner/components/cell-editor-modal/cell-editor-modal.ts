@@ -26,6 +26,14 @@ export class CellEditorModal {
   selectedType: LeaveType = 'PRESENT';
   jobAssignment = '';
   comment = '';
+  selectedColor = '#ffffff';
+
+  jobs = ['Station A', 'Front Desk', 'Back Office', 'Patrol', 'Gate 1', 'Control Room', 'Roving'];
+  
+  colors = [
+    '#ffffff', '#ef4444', '#f97316', '#facc15', '#22c55e', 
+    '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#64748b'
+  ];
 
   leaveTypes = [
     { value: 'AL', label: 'Annual Leave' },
@@ -47,7 +55,12 @@ export class CellEditorModal {
       this.selectedType = this.entry.type;
       this.jobAssignment = this.entry.jobAssignment || '';
       this.comment = this.entry.comment || '';
+      this.selectedColor = this.entry.color || '#ffffff';
     }
+  }
+
+  selectColor(color: string) {
+    this.selectedColor = color;
   }
 
   save() {
@@ -57,7 +70,8 @@ export class CellEditorModal {
       date: this.date,
       type: this.selectedType,
       jobAssignment: this.jobAssignment,
-      comment: this.comment
+      comment: this.comment,
+      color: this.selectedColor
     };
     
     this.store.updateEntry(newEntry);

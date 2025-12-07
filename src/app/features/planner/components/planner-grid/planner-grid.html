@@ -162,7 +162,7 @@
         <!-- Group Row -->
         <tr class="table-secondary group-row">
           <td class="sticky-col fw-bold align-middle">
-            <i class="bi bi-people-fill me-2"></i> Shift: {{ group.shiftCode }}
+            <i class="bi bi-people-fill me-2"></i> {{ group.shiftCode }}
           </td>
           <td
             *ngFor="let col of dateColumns(); let first = first"
@@ -205,8 +205,10 @@
                 <!-- Comment Indicator -->
                 <i
                   *ngIf="entry.comment"
-                  class="bi bi-chat-dots-fill position-absolute text-secondary"
-                  style="top: 2px; right: 2px; font-size: 0.7rem"
+                  class="bi bi-chat-dots-fill position-absolute"
+                  [class.text-secondary]="!entry.color"
+                  [style.color]="entry.color"
+                  style="top: 2px; right: 2px; font-size: 0.8rem"
                 ></i>
               </div>
               <ng-template #badgeTemp>
@@ -241,11 +243,13 @@
                     <!-- Comment Indicator -->
                     <i
                       *ngIf="entry.comment"
-                      class="bi bi-chat-dots-fill position-absolute text-white"
+                      class="bi bi-chat-dots-fill position-absolute"
+                      [class.text-white]="!entry.color"
+                      [style.color]="entry.color"
                       style="
                         bottom: 2px;
                         right: 2px;
-                        font-size: 0.65rem;
+                        font-size: 0.75rem;
                         filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
                       "
                     ></i>

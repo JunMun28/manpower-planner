@@ -1,40 +1,83 @@
 <div class="modal-header">
   <h4 class="modal-title pull-left">Manage Schedule</h4>
-  <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+  <button
+    type="button"
+    class="btn-close close pull-right"
+    aria-label="Close"
+    (click)="bsModalRef.hide()"
+  >
     <span aria-hidden="true" class="visually-hidden">&times;</span>
   </button>
 </div>
 <div class="modal-body">
-  <div class="d-flex align-items-center mb-3">
-    <img [src]="user.avatarUrl" alt="Avatar" class="rounded-circle me-3" width="40" height="40">
+  <div class="d-flex align-items-center user-info">
+    <img [src]="user.avatarUrl" alt="Avatar" class="rounded-circle me-3" width="48" height="48" />
     <div>
       <h5 class="mb-0">{{ user.name }}</h5>
-      <small class="text-muted">{{ date | date:'fullDate' }}</small>
+      <small class="text-muted">{{ date | date : 'fullDate' }}</small>
     </div>
   </div>
 
   <div class="mb-3">
     <label class="form-label">Status</label>
-    <ng-select [items]="leaveTypes"
-               bindLabel="label"
-               bindValue="value"
-               [(ngModel)]="selectedType"
-               [clearable]="false">
+    <ng-select
+      [items]="leaveTypes"
+      bindLabel="label"
+      bindValue="value"
+      [(ngModel)]="selectedType"
+      [clearable]="false"
+    >
     </ng-select>
   </div>
 
   <div class="mb-3" *ngIf="selectedType === 'PRESENT' || selectedType === 'OT'">
     <label class="form-label">Job Assignment</label>
-    <input type="text" class="form-control" [(ngModel)]="jobAssignment" placeholder="e.g. Station A, Front Desk">
+    <ng-select [items]="jobs" [(ngModel)]="jobAssignment" placeholder="Select job assignment...">
+    </ng-select>
   </div>
 
   <div class="mb-3">
     <label class="form-label">Comments</label>
-    <textarea class="form-control" rows="3" [(ngModel)]="comment" placeholder="Add notes..."></textarea>
+    <textarea
+      class="form-control"
+      rows="3"
+      [(ngModel)]="comment"
+      placeholder="Add notes..."
+    ></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Comment Color Label</label>
+    <div class="color-picker">
+      <button
+        *ngFor="let color of colors"
+        class="color-btn"
+        [style.background-color]="color"
+        [class.selected]="selectedColor === color"
+        (click)="selectColor(color)"
+      ></button>
+
+      <div
+        class="custom-color-wrapper"
+        [class.selected]="selectedColor && !colors.includes(selectedColor)"
+      >
+        <input type="color" [(ngModel)]="selectedColor" title="Custom Color" />
+      </div>
+
+      <button
+        *ngIf="selectedColor"
+        class="btn btn-sm btn-link text-decoration-none text-muted p-0 ms-2"
+        (click)="selectedColor = ''"
+      >
+        Clear
+      </button>
+    </div>
   </div>
 </div>
 <div class="modal-footer">
-  <button type="button" class="btn btn-outline-danger me-auto" *ngIf="entry" (click)="delete()">Clear Entry</button>
+  <button type="button" class="btn btn-outline-danger me-auto" *ngIf="entry" (click)="delete()">
+    Clear Entry
+  </button>
   <button type="button" class="btn btn-secondary" (click)="bsModalRef.hide()">Cancel</button>
   <button type="button" class="btn btn-primary" (click)="save()">Save Changes</button>
 </div>
