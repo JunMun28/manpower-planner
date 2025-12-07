@@ -33,6 +33,12 @@ export class CellEditorModal {
     { value: 'OT', label: 'Overtime' },
     { value: 'OFF', label: 'Off Day' },
     { value: 'COMP', label: 'Compassionate Leave' },
+    { value: 'B', label: 'Supervisor Block (Full)' },
+    { value: 'BD', label: 'Supervisor Block (Day)' },
+    { value: 'BN', label: 'Supervisor Block (Night)' },
+    { value: 'X', label: 'Member Block (Full)' },
+    { value: 'XD', label: 'Member Block (Day)' },
+    { value: 'XN', label: 'Member Block (Night)' },
     { value: 'PRESENT', label: 'Present / Working' }
   ];
 

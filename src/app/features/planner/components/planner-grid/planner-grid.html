@@ -269,9 +269,10 @@
                       <div class="d-flex align-items-center mt-1">
                         <i class="bi bi-info-circle me-2 text-muted"></i>
                         <span
-                          class="text-capitalize badge bg-secondary bg-opacity-10 text-dark border border-secondary border-opacity-10 fw-normal"
+                          class="text-capitalize badge fw-normal border"
+                          [ngClass]="getStatusBadgeClass(entry.status)"
                         >
-                          {{ entry.status || 'PLANNED' }}
+                          {{ entry.status || 'PLANNED' | titlecase }}
                         </span>
                       </div>
                     </div>

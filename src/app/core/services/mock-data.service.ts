@@ -270,9 +270,15 @@ export class MockDataService {
           } else {
             // Working day: Present, or Leave
             const rand = Math.random();
-            if (rand > 0.95) type = 'AL';
-            else if (rand > 0.92) type = 'MC';
-            else if (rand > 0.9) type = 'OT'; // OT on working day (extended hours)
+            if (rand > 0.96) type = 'AL';
+            else if (rand > 0.94) type = 'MC';
+            else if (rand > 0.92) type = 'OT'; // OT on working day (extended hours)
+            else if (rand > 0.90) type = 'B';
+            else if (rand > 0.88) type = 'X';
+            else if (rand > 0.87) type = 'BD';
+            else if (rand > 0.86) type = 'BN';
+            else if (rand > 0.85) type = 'XD';
+            else if (rand > 0.84) type = 'XN';
           }
 
           let shiftType: 'DAY' | 'NIGHT' = isNight ? 'NIGHT' : 'DAY';
@@ -282,7 +288,12 @@ export class MockDataService {
 
           // Workflow status logic
           const statuses: ('PLANNED' | 'SUBMITTED' | 'APPROVED')[] = ['PLANNED', 'SUBMITTED', 'APPROVED'];
-          const status = statuses[Math.floor(Math.random() * statuses.length)];
+          let status: 'PLANNED' | 'SUBMITTED' | 'APPROVED' | undefined = statuses[Math.floor(Math.random() * statuses.length)];
+
+          // B and X do not have status
+          if (['B', 'X', 'BD', 'BN', 'XD', 'XN'].includes(type)) {
+            status = undefined;
+          }
 
           entries.push({
             id: crypto.randomUUID(),
@@ -292,7 +303,14 @@ export class MockDataService {
             value: value,
             shiftType: shiftType,
             status: status,
-            comment: type === 'AL' ? 'Vacation' : undefined,
+            comment:
+              type === 'AL'
+                ? 'Vacation'
+                : ['B', 'BD', 'BN'].includes(type)
+                ? 'Supervisor Block'
+                : ['X', 'XD', 'XN'].includes(type)
+                ? 'Not Available'
+                : undefined,
             jobAssignment: type === 'PRESENT' ? 'Plant' : undefined,
           });
         }

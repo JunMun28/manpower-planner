@@ -218,6 +218,13 @@ thead tr:nth-child(3) th {
   color: #05445e !important;
 }
 
+.grad-block {
+  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); /* Example: Misty Rose/Purple for distinct block */
+  /* Let's use a more neutral block color - distinct from others */
+  background: linear-gradient(135deg, #606c88 0%, #3f4c6b 100%);
+  color: #fff !important;
+}
+
 .grad-work-day {
   background: linear-gradient(135deg, #fff3cd 0%, #ffecb5 100%);
   color: #664d03 !important;

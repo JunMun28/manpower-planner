@@ -14,7 +14,7 @@ export interface User {
   employeeNumber?: string;
 }
 
-export type LeaveType = 'AL' | 'MC' | 'OT' | 'COMP' | 'PRESENT';
+export type LeaveType = 'AL' | 'MC' | 'OT' | 'COMP' | 'PRESENT' | 'B' | 'X' | 'BD' | 'BN' | 'XD' | 'XN';
 
 export type ScheduleCode = 'CD' | 'CN' | 'OD' | 'ON' | 'RD' | 'RN';
 

@@ -324,6 +324,14 @@ export class PlannerGrid {
       case 'COMP':
         baseClass = 'grad-comp';
         break;
+      case 'B':
+      case 'X':
+      case 'BD':
+      case 'BN':
+      case 'XD':
+      case 'XN':
+        baseClass = 'grad-block';
+        break;
       case 'PRESENT':
         // PRESENT cells are now transparent/empty by default to show underlying status color
         return '';
@@ -332,6 +340,11 @@ export class PlannerGrid {
     }
 
     // Append status-based class
+    // Skip status for B and X related codes as they are not submitted to Workday
+    if (['B', 'X', 'BD', 'BN', 'XD', 'XN'].includes(entry.type)) {
+      return baseClass;
+    }
+
     if (entry.status === 'SUBMITTED') {
       baseClass += ' status-submitted';
     } else if (entry.status === 'APPROVED') {
@@ -418,11 +431,24 @@ export class PlannerGrid {
       return `${entry.value}H`;
     }
 
-    // For absences (AL, MC, COMP), show if < 1
+    // For absences (AL, MC, COMP, B, X), show if < 1
+    // Blocks (B, X, BD, BN, XD, XN) are always full day, so no need to show 0.5D
     if (['AL', 'MC', 'COMP'].includes(entry.type) && entry.value < 1 && entry.value > 0) {
       return `${entry.value}D`;
     }
 
     return null;
+  }
+
+  getStatusBadgeClass(status?: string): string {
+    const s = status || 'PLANNED';
+    switch (s) {
+      case 'SUBMITTED':
+        return 'bg-warning text-dark border-warning';
+      case 'APPROVED':
+        return 'bg-success text-white border-success';
+      default: // PLANNED
+        return 'bg-secondary text-white border-secondary';
+    }
   }
 }
