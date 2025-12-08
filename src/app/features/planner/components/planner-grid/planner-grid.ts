@@ -58,6 +58,30 @@ export class PlannerGrid {
   // Date Picker State
   dateRangeValue = signal<Date[]>([]);
 
+  isRangeDifferent = computed(() => {
+    const range = this.store.dateRange();
+    if (!range) return false;
+
+    const currentDateStr = this.store.currentDate();
+    const [y, m, d] = currentDateStr.split('-').map(Number);
+    const currentDate = new Date(y, m - 1, d);
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+
+    const start = new Date(year, month - 1, 21);
+    const end = new Date(year, month, 20);
+
+    const getLocalISO = (d: Date) => {
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().split('T')[0];
+    };
+
+    const defaultStart = getLocalISO(start);
+    const defaultEnd = getLocalISO(end);
+
+    return range.start !== defaultStart || range.end !== defaultEnd;
+  });
+
   constructor() {
     // Reactively update date picker value when store state changes
     effect(
@@ -101,6 +125,10 @@ export class PlannerGrid {
         this.store.setDateRange(start, end);
       }
     }
+  }
+
+  resetDate() {
+    this.store.setDate(this.store.currentDate());
   }
 
   toggleShift(shift: string, event: Event) {

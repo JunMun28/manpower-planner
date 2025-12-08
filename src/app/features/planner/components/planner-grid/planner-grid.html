@@ -20,24 +20,40 @@
   </div>
 
   <!-- Date Picker Button -->
-  <button
-    class="btn btn-outline-secondary bg-white text-dark d-flex align-items-center gap-2"
-    bsDaterangepicker
-    [bsConfig]="{
-      adaptivePosition: true,
-      keepDatepickerOpened: false,
-      displayOneMonthRange: false,
-      containerClass: 'theme-dark-blue'
-    }"
-    [bsValue]="dateRangeValue()"
-    (bsValueChange)="onDateRangeChange($event)"
-  >
-    <i class="bi bi-calendar"></i>
-    <span>
-      {{ dateRangeValue()[0] | date : 'MMM d, y' }} -
-      {{ dateRangeValue()[1] | date : 'MMM d, y' }}
-    </span>
-  </button>
+  <div class="btn-group">
+    <button
+      class="btn d-flex align-items-center gap-2"
+      [class.btn-outline-secondary]="!isRangeDifferent()"
+      [class.bg-white]="!isRangeDifferent()"
+      [class.text-dark]="!isRangeDifferent()"
+      [class.btn-secondary]="isRangeDifferent()"
+      [class.text-white]="isRangeDifferent()"
+      bsDaterangepicker
+      [bsConfig]="{
+        adaptivePosition: true,
+        keepDatepickerOpened: false,
+        displayOneMonthRange: false,
+        containerClass: 'theme-dark-blue'
+      }"
+      [bsValue]="dateRangeValue()"
+      (bsValueChange)="onDateRangeChange($event)"
+    >
+      <i class="bi bi-calendar"></i>
+      <span>
+        {{ dateRangeValue()[0] | date : 'MMM d, y' }} -
+        {{ dateRangeValue()[1] | date : 'MMM d, y' }}
+      </span>
+    </button>
+    <button
+      *ngIf="isRangeDifferent()"
+      type="button"
+      class="btn btn-secondary text-white"
+      (click)="resetDate()"
+      title="Reset date range"
+    >
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
 
   <!-- Shift Code Dropdown -->
   <div class="dropdown" dropdown [autoClose]="true">
