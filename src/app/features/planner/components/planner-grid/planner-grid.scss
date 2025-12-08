@@ -29,7 +29,7 @@ $grid-today-border-color: #568ee8;
 
   /* Enforce cell height consistency */
   tbody tr {
-    height: 54px; /* Slightly taller */
+    height: 42px; /* Slightly taller */
   }
 }
 
@@ -57,7 +57,7 @@ thead th {
   top: 0;
   z-index: 20;
   background-color: #f8f9fa; /* Match BS light bg */
-  font-size: 1rem; /* Ensure larger font size for headers */
+  font-size: 0.85rem; /* Ensure larger font size for headers */
 }
 
 /* Adjust top offsets for stacked headers */
@@ -65,20 +65,20 @@ thead th {
    We have 3 header rows. 
    We need to calculate top offset for each if we want them ALL to stick.
 */
-thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 45px; z-index: 40; }
-thead tr:nth-child(2) th { top: 45px; height: 45px; z-index: 30;}
+thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 35px; z-index: 40; }
+thead tr:nth-child(2) th { top: 35px; height: 30px; z-index: 30;}
 thead tr:nth-child(3) th { 
-  top: 90px; 
-  height: 60px; 
+  top: 65px; 
+  height: 40px; 
   z-index: 20;
-  min-width: 50px; /* Ensure uniform width */
-  width: 50px;
+  min-width: 38px; /* Ensure uniform width */
+  width: 38px;
 }
 
 /* Fix the sticky-col-header to span full height */
 .sticky-col-header {
   top: 0;
-  height: 150px; /* Sum of 3 rows (45+45+60) */
+  height: 105px; /* Sum of 3 rows (35+30+40) */
 }
 
 /* Styling */
@@ -137,17 +137,17 @@ thead tr:nth-child(3) th {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px; /* Match row height minus borders roughly */
+  min-height: 38px; /* Match row height minus borders roughly */
   position: relative; /* Ensure absolute children are positioned relative to this */
   
   &.badge {
-    border-radius: 6px; 
-    margin: 2px;
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-    font-size: 1.1rem; /* Larger text size */
+    border-radius: 4px; 
+    margin: 1px;
+    width: calc(100% - 2px);
+    height: calc(100% - 2px);
+    font-size: 0.9rem; /* Larger text size */
     font-weight: 600;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     border: 1px solid rgba(255,255,255,0.2);
     /* overflow: hidden; Removed to allow status icons to overflow */
   }
@@ -159,8 +159,8 @@ thead tr:nth-child(3) th {
   left: 0;
   width: 0;
   height: 0;
-  border-top: 16px solid; /* Color will be set inline */
-  border-right: 16px solid transparent;
+  border-top: 12px solid; /* Color will be set inline */
+  border-right: 12px solid transparent;
   z-index: 2;
   pointer-events: none;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
@@ -239,6 +239,16 @@ thead tr:nth-child(3) th {
 .grad-comp {
   background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
   color: #05445e !important;
+}
+
+.grad-off {
+  background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+  color: #424242 !important;
+}
+
+.grad-uph {
+  background: linear-gradient(135deg, #ff9966 0%, #ff5e62 100%);
+  color: #5d1a1d !important;
 }
 
 .grad-block {

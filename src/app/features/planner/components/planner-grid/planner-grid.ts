@@ -324,6 +324,12 @@ export class PlannerGrid {
       case 'COMP':
         baseClass = 'grad-comp';
         break;
+      case 'OFF':
+        baseClass = 'grad-off';
+        break;
+      case 'UPH':
+        baseClass = 'grad-uph';
+        break;
       case 'B':
       case 'X':
       case 'BD':
@@ -427,13 +433,17 @@ export class PlannerGrid {
   getEntryValueDisplay(entry: ScheduleEntry): string | null {
     if (entry.value === undefined || entry.value === null) return null;
 
-    if (entry.type === 'OT') {
+    if (entry.type === 'OT' || entry.type === 'UPH') {
+      // If it's a full day (value is 1) AND it's OT, hide the duration
+      if (entry.type === 'OT' && entry.value === 1) {
+        return null;
+      }
       return `${entry.value}H`;
     }
 
-    // For absences (AL, MC, COMP, B, X), show if < 1
+    // For absences (AL, MC, COMP, B, X, OFF), show if < 1
     // Blocks (B, X, BD, BN, XD, XN) are always full day, so no need to show 0.5D
-    if (['AL', 'MC', 'COMP'].includes(entry.type) && entry.value < 1 && entry.value > 0) {
+    if (['AL', 'MC', 'COMP', 'OFF'].includes(entry.type) && entry.value < 1 && entry.value > 0) {
       return `${entry.value}D`;
     }
 

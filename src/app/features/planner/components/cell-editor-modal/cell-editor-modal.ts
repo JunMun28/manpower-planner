@@ -24,6 +24,7 @@ export class CellEditorModal {
 
   // Form State
   selectedType: LeaveType = 'PRESENT';
+  duration: number | null = null;
   jobAssignment = '';
   comment = '';
   selectedColor = '#ec4899';
@@ -47,6 +48,7 @@ export class CellEditorModal {
     { value: 'MC', label: 'Medical Leave' },
     { value: 'OT', label: 'Overtime' },
     { value: 'OFF', label: 'Off Day' },
+    { value: 'UPH', label: 'Unpaid Leave - Hours' },
     { value: 'COMP', label: 'Compassionate Leave' },
     { value: 'B', label: 'Supervisor Block (Full)' },
     { value: 'BD', label: 'Supervisor Block (Day)' },
@@ -60,6 +62,7 @@ export class CellEditorModal {
   ngOnInit() {
     if (this.entry) {
       this.selectedType = this.entry.type;
+      this.duration = this.entry.value || null;
       this.jobAssignment = this.entry.jobAssignment || '';
       this.comment = this.entry.comment || '';
       this.selectedColor = this.entry.color || '#ec4899';
@@ -76,6 +79,7 @@ export class CellEditorModal {
       userId: this.user.id,
       date: this.date,
       type: this.selectedType,
+      value: this.duration || undefined,
       jobAssignment: this.jobAssignment,
       comment: this.comment,
       color: this.selectedColor,

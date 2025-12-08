@@ -18,16 +18,34 @@
     </div>
   </div>
 
-  <div class="mb-3">
-    <label class="form-label">Status</label>
-    <ng-select
-      [items]="leaveTypes"
-      bindLabel="label"
-      bindValue="value"
-      [(ngModel)]="selectedType"
-      [clearable]="false"
-    >
-    </ng-select>
+  <div class="row mb-3">
+    <div class="col-8">
+      <label class="form-label">Status</label>
+      <ng-select
+        [items]="leaveTypes"
+        bindLabel="label"
+        bindValue="value"
+        [(ngModel)]="selectedType"
+        [clearable]="false"
+      >
+      </ng-select>
+    </div>
+    
+    <div class="col-4" *ngIf="['AL', 'MC', 'OT', 'OFF', 'COMP', 'UPH'].includes(selectedType)">
+      <label class="form-label">{{
+        selectedType === 'OT' || selectedType === 'UPH' ? 'Hours' : 'Days'
+      }}</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="duration"
+        [placeholder]="
+          selectedType === 'OT' || selectedType === 'UPH' ? 'e.g. 2' : 'e.g. 1'
+        "
+        step="0.5"
+        [max]="(selectedType !== 'OT' && selectedType !== 'UPH') ? 1 : null"
+      />
+    </div>
   </div>
 
   <div class="mb-3" *ngIf="selectedType === 'PRESENT' || selectedType === 'OT'">
