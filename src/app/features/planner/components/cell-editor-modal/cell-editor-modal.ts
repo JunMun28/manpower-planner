@@ -73,6 +73,12 @@ export class CellEditorModal {
     this.selectedColor = color;
   }
 
+  adjustTextareaHeight(event: Event) {
+    const textarea = event.target as HTMLTextAreaElement;
+    textarea.style.height = 'auto';
+    textarea.style.height = textarea.scrollHeight + 'px';
+  }
+
   save() {
     const newEntry: ScheduleEntry = {
       id: this.entry?.id || crypto.randomUUID(),

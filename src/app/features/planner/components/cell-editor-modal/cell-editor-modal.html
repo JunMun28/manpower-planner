@@ -58,8 +58,11 @@
     <label class="form-label">Comments</label>
     <textarea
       class="form-control"
-      rows="3"
+      rows="1"
       [(ngModel)]="comment"
+      (input)="adjustTextareaHeight($event)"
+      [style.overflow-y]="'hidden'"
+      [style.resize]="'none'"
       placeholder="Add notes..."
     ></textarea>
   </div>
@@ -81,14 +84,6 @@
       >
         <input type="color" [(ngModel)]="selectedColor" title="Custom Color" />
       </div>
-
-      <button
-        *ngIf="selectedColor"
-        class="btn btn-sm btn-link text-decoration-none text-muted p-0 ms-2"
-        (click)="selectedColor = ''"
-      >
-        Clear
-      </button>
     </div>
   </div>
 </div>

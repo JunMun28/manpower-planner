@@ -217,8 +217,8 @@ thead tr:nth-child(3) th {
 
 /* Gradients for Entry Types */
 .grad-al {
-  background: linear-gradient(135deg, #56f08e 0%, #1cc4b4 100%);
-  color: #0c3e26 !important;
+  background: linear-gradient(135deg, #606c88 0%, #3f4c6b 100%);
+  color: #fff !important;
 }
 
 .grad-mc {
@@ -252,9 +252,7 @@ thead tr:nth-child(3) th {
 }
 
 .grad-block {
-  background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); /* Example: Misty Rose/Purple for distinct block */
-  /* Let's use a more neutral block color - distinct from others */
-  background: linear-gradient(135deg, #606c88 0%, #3f4c6b 100%);
+  background: linear-gradient(135deg, #8d6e63 0%, #5d4037 100%);
   color: #fff !important;
 }
 
