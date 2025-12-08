@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BsModalRef } from 'ngx-bootstrap/modal';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { LeaveType, ScheduleEntry, User } from '../../../../core/models/planner.model';
+import type { LeaveType, ScheduleEntry, User } from '../../../../core/models/planner.model';
 import { PlannerStore } from '../../../../core/store/planner.store';
 
 @Component({
@@ -11,7 +11,7 @@ import { PlannerStore } from '../../../../core/store/planner.store';
   standalone: true,
   imports: [CommonModule, FormsModule, NgSelectModule],
   templateUrl: './cell-editor-modal.html',
-  styleUrl: './cell-editor-modal.scss'
+  styleUrl: './cell-editor-modal.scss',
 })
 export class CellEditorModal {
   bsModalRef = inject(BsModalRef);
@@ -26,13 +26,20 @@ export class CellEditorModal {
   selectedType: LeaveType = 'PRESENT';
   jobAssignment = '';
   comment = '';
-  selectedColor = '#ffffff';
+  selectedColor = '#ec4899';
 
   jobs = ['Station A', 'Front Desk', 'Back Office', 'Patrol', 'Gate 1', 'Control Room', 'Roving'];
-  
+
   colors = [
-    '#ffffff', '#ef4444', '#f97316', '#facc15', '#22c55e', 
-    '#06b6d4', '#3b82f6', '#a855f7', '#ec4899', '#64748b'
+    '#ec4899',
+    '#ef4444',
+    '#f97316',
+    '#facc15',
+    '#22c55e',
+    '#06b6d4',
+    '#3b82f6',
+    '#a855f7',
+    '#64748b',
   ];
 
   leaveTypes = [
@@ -47,7 +54,7 @@ export class CellEditorModal {
     { value: 'X', label: 'Member Block (Full)' },
     { value: 'XD', label: 'Member Block (Day)' },
     { value: 'XN', label: 'Member Block (Night)' },
-    { value: 'PRESENT', label: 'Present / Working' }
+    { value: 'PRESENT', label: 'Present / Working' },
   ];
 
   ngOnInit() {
@@ -55,7 +62,7 @@ export class CellEditorModal {
       this.selectedType = this.entry.type;
       this.jobAssignment = this.entry.jobAssignment || '';
       this.comment = this.entry.comment || '';
-      this.selectedColor = this.entry.color || '#ffffff';
+      this.selectedColor = this.entry.color || '#ec4899';
     }
   }
 
@@ -71,9 +78,9 @@ export class CellEditorModal {
       type: this.selectedType,
       jobAssignment: this.jobAssignment,
       comment: this.comment,
-      color: this.selectedColor
+      color: this.selectedColor,
     };
-    
+
     this.store.updateEntry(newEntry);
     this.bsModalRef.hide();
   }

@@ -149,10 +149,25 @@ thead tr:nth-child(3) th {
     font-weight: 600;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     border: 1px solid rgba(255,255,255,0.2);
+    overflow: hidden;
   }
 }
 
+.comment-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-top: 16px solid; /* Color will be set inline */
+  border-right: 16px solid transparent;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+}
+
 /* Status Styling */
+
 .status-planned {
   position: relative;
   overflow: hidden;

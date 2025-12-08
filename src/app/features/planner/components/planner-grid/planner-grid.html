@@ -103,7 +103,7 @@
         </div>
       </ng-template>
       <ng-template ng-optgroup-tmp let-item="item">
-        <span class="fw-bold text-secondary small">Shift: {{ item.shift || 'Unassigned' }}</span>
+        <span class="fw-bold text-secondary small">{{ item.shift || 'Unassigned' }}</span>
       </ng-template>
     </ng-select>
   </div>
@@ -203,13 +203,11 @@
             <ng-container *ngIf="getEntry(user.id, col.dateStr) as entry">
               <div *ngIf="entry.type === 'PRESENT'; else badgeTemp" class="cell-content">
                 <!-- Comment Indicator -->
-                <i
+                <div
                   *ngIf="entry.comment"
-                  class="bi bi-chat-dots-fill position-absolute"
-                  [class.text-secondary]="!entry.color"
-                  [style.color]="entry.color"
-                  style="top: 2px; right: 2px; font-size: 0.8rem"
-                ></i>
+                  class="comment-indicator"
+                  [style.border-top-color]="entry.color || '#ec4899'"
+                ></div>
               </div>
               <ng-template #badgeTemp>
                 <div
@@ -241,18 +239,11 @@
                       style="top: -4px; right: -4px; font-size: 0.8rem; padding: 1px"
                     ></i>
                     <!-- Comment Indicator -->
-                    <i
+                    <div
                       *ngIf="entry.comment"
-                      class="bi bi-chat-dots-fill position-absolute"
-                      [class.text-white]="!entry.color"
-                      [style.color]="entry.color"
-                      style="
-                        bottom: 2px;
-                        right: 2px;
-                        font-size: 0.75rem;
-                        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
-                      "
-                    ></i>
+                      class="comment-indicator"
+                      [style.border-top-color]="entry.color || '#ec4899'"
+                    ></div>
                   </div>
                 </div>
 
