@@ -37,7 +37,7 @@ $grid-today-border-color: #568ee8;
 .sticky-col {
   position: sticky;
   left: 0;
-  z-index: 2;
+  z-index: 10;
   background-color: #fff; /* Ensure opacity */
   border-right: 1px solid $grid-border-color !important;
   box-shadow: 2px 0 5px rgba(0,0,0,0.05);
@@ -46,7 +46,7 @@ $grid-today-border-color: #568ee8;
 .sticky-col-header {
   position: sticky;
   left: 0;
-  z-index: 4 !important; /* Higher than other headers */
+  z-index: 50 !important; /* Higher than other headers */
   background-color: #f8f9fa;
   border-right: 1px solid $grid-border-color !important;
 }
@@ -55,7 +55,7 @@ $grid-today-border-color: #568ee8;
 thead th {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 20;
   background-color: #f8f9fa; /* Match BS light bg */
   font-size: 1rem; /* Ensure larger font size for headers */
 }
@@ -65,12 +65,12 @@ thead th {
    We have 3 header rows. 
    We need to calculate top offset for each if we want them ALL to stick.
 */
-thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 45px; z-index: 3; }
-thead tr:nth-child(2) th { top: 45px; height: 45px; z-index: 2;}
+thead tr:nth-child(1) th:not(.sticky-col-header) { top: 0; height: 45px; z-index: 40; }
+thead tr:nth-child(2) th { top: 45px; height: 45px; z-index: 30;}
 thead tr:nth-child(3) th { 
   top: 90px; 
   height: 60px; 
-  z-index: 1;
+  z-index: 20;
   min-width: 50px; /* Ensure uniform width */
   width: 50px;
 }
@@ -149,7 +149,7 @@ thead tr:nth-child(3) th {
     font-weight: 600;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     border: 1px solid rgba(255,255,255,0.2);
-    overflow: hidden;
+    /* overflow: hidden; Removed to allow status icons to overflow */
   }
 }
 
@@ -170,7 +170,7 @@ thead tr:nth-child(3) th {
 
 .status-planned {
   position: relative;
-  overflow: hidden;
+  /* overflow: hidden; Removed to allow icons to overflow */
 
   /* Diagonal stripes pattern using pseudo-element to preserve background gradient */
   &::before {
@@ -180,6 +180,7 @@ thead tr:nth-child(3) th {
     left: 0;
     right: 0;
     bottom: 0;
+    border-radius: 6px; /* Match parent border radius to clip stripes manually */
     background-image: linear-gradient(
       45deg,
       rgba(255, 255, 255, 0.15) 25%,
@@ -191,8 +192,14 @@ thead tr:nth-child(3) th {
       transparent
     );
     background-size: 16px 16px;
-    z-index: 1;
+    z-index: 0; /* Changed from 1 to 0 to sit behind text */
     pointer-events: none;
+  }
+  
+  /* Ensure content (text/icons) sits above the stripes */
+  > *:not(.comment-indicator) {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -265,7 +272,7 @@ thead tr:nth-child(3) th {
 /* Ensure sticky group label stays on left */
 .group-row .sticky-col {
   background-color: #e9ecef;
-  z-index: 2;
+  z-index: 10;
   padding-left: 1rem !important;
 }
 

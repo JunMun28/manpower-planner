@@ -238,13 +238,13 @@
                       class="bi bi-clock-fill position-absolute text-warning bg-white rounded-circle"
                       style="top: -4px; right: -4px; font-size: 0.8rem; padding: 1px"
                     ></i>
-                    <!-- Comment Indicator -->
-                    <div
-                      *ngIf="entry.comment"
-                      class="comment-indicator"
-                      [style.border-top-color]="entry.color || '#ec4899'"
-                    ></div>
                   </div>
+                  <!-- Comment Indicator -->
+                  <div
+                    *ngIf="entry.comment"
+                    class="comment-indicator"
+                    [style.border-top-color]="entry.color || '#ec4899'"
+                  ></div>
                 </div>
 
                 <ng-template #tooltipRef>
