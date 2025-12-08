@@ -332,3 +332,11 @@ thead tr:nth-child(3) th {
     border-right-color: rgba(255, 255, 255, 0.98) !important;
   }
 }
+
+/* Custom Dropdown Item for Danger Action */
+.dropdown-item-danger {
+  &:hover, &:focus, &:active {
+    background-color: #fee2e2 !important; /* light red */
+    color: #dc3545 !important; /* text-danger color */
+  }
+}

@@ -142,6 +142,14 @@ export class PlannerGrid {
     }
   }
 
+  clearShifts(event?: Event) {
+    if (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    }
+    this.selectedShifts.set([]);
+  }
+
   setWeekType(type: 'CW' | 'WW') {
     this.weekType.set(type);
   }
